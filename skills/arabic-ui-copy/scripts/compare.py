@@ -7,6 +7,8 @@ Usage: python3 compare.py <command> <english> <arabic> [options]
           placeholders, lost numbers, plural forms Arabic lacks, a duplicate key, the same English
           written two ways, strings much shorter than their English, and Arabic with no English
   terms   how each repeated English word is translated, with counts, to help you write the term list
+  suspects  what a script can't be sure about: the app's usual word is missing, "not", "only" or "or"
+          was lost or added, a word one letter away from a common one, a likely case or plural slip
   pairs   every Arabic string with its English, in order, to read. Use --start and --count to page through
 
 <english> and <arabic> are two files, or two folders whose files share names or paths.
@@ -16,17 +18,22 @@ Options:
   --all          check: list every finding (each kind stops at 40 otherwise)
   --terms FILE   check: the project's term list (a table: English | Use | Avoid | Note). Reports each
                  string whose English has the word and whose Arabic doesn't have the chosen term
+  --since REF    check, suspects: only strings that changed since a git commit or branch (--since main),
+                 for a pull request in an app that already has old mistakes
   --min N        terms: only words found in N strings or more (default 4)
   --start N      pairs: first string to show (default 1)
   --count N      pairs: how many to show (default 150)
 
-Exit code of check: 1 when anything is reported. A finding is a question, not a verdict: read the pair.
+Exit code of check: 1 when anything is reported; suspects never fails. A finding is a question, not a
+verdict: read the pair.
 """
 import collections
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 
 # Enough to see what a kind is about without filling the screen: one app here lacked 1,080 strings.
@@ -140,6 +147,36 @@ def load(en, ar):
         order = list(dict.fromkeys([k for k, _ in es] + [k for k, _ in as_]))
         rows += [(label, k, ed.get(k), ad.get(k)) for k in order]
     return rows, dupes
+
+
+def load_at(ref, rows, en, ar):
+    """The rows as they were at a git commit. A file that wasn't there yet gives no rows."""
+    home = os.path.dirname(os.path.abspath(ar)) if os.path.isfile(ar) else ar
+    git = lambda where, *args: subprocess.run(["git", "-C", where, *args], capture_output=True)
+    commit = git(home, "rev-parse", "--verify", "--quiet", "--end-of-options", ref + "^{commit}").stdout.decode().strip()
+    if not commit:
+        sys.exit(f"--since {ref}: git doesn't know this commit or branch here.")
+    top, old = os.path.realpath(git(home, "rev-parse", "--show-toplevel").stdout.decode().strip()), []
+    with tempfile.TemporaryDirectory() as d:
+        for label in dict.fromkeys(f for f, _, _, _ in rows):
+            pair = []
+            for side, path in (("en", en), ("ar", ar)):
+                now = os.path.realpath(os.path.join(path, label) if label else path)
+                was = git(home, "show", f"{commit}:{os.path.relpath(now, top).replace(os.sep, '/')}")
+                copy = os.path.join(d, side + os.path.splitext(now)[1])
+                with open(copy, "wb") as f:
+                    f.write(was.stdout)
+                pair.append(dict(read(copy)) if was.returncode == 0 else {})
+            old += [(label, k, pair[0].get(k), pair[1].get(k)) for k in dict.fromkeys([*pair[0], *pair[1]])]
+    return old
+
+
+def only_new(found, rows, old, find):
+    """Findings about strings that changed, and about groups of strings (a plural set, the same English twice) not reported before."""
+    was, keys = {(f, k): (e, a) for f, k, e, a in old}, {(f, k) for f, k, _, _ in rows}
+    changed = {(f, k) for f, k, e, a in rows if was.get((f, k)) != (e, a)}
+    before = set(find(old)) if old else set()
+    return [x for x in found if (x[0], x[1]) in changed or (x[0], x[1]) not in keys and x not in before]
 
 
 # ---------- words ----------
@@ -258,7 +295,7 @@ def check(rows, dupes, terms):
             # 1 and 2 are often written as a singular or a dual.
             if ne - na - {"1", "2"}:
                 out.append((f, k, "lost number", f"{', '.join(sorted(ne - na))}: {show(e, 60)} | {show(a, 60)}"))
-            we = [w for w in EN_WORD.findall(bare(e)) if w.lower() not in STOP and len(w) > 2]
+            we = [w for w in EN_WORD.findall(bare(ICU_ARG.sub(" ", e))) if w.lower() not in STOP and len(w) > 2]
             wa = [w for w in ar_words(a) if len(w) > 2]
             if len(we) >= 3 and len(wa) <= len(we) * 0.5:
                 out.append((f, k, "much shorter", f"{show(e)} | {show(a)}"))
@@ -345,13 +382,152 @@ def terms_table(rows, least):
     return lines
 
 
+# ---------- suspects ----------
+
+# Words too general to have one usual Arabic word.
+GENERAL = set("""after allow another available back before check choose click close create currently different do enter existing
+find follow found full go good great help here item keep know last later learn least left let long look low making match
+name next number old open order part people place possible previous put ready right same select sent set show start started
+step such sure take tap thing time total track try under view visit way without work wrong year""".split())
+# Small words that carry the meaning, and the letters their Arabic can have (no hamza, ة as ه, ى as ي).
+SMALL = {
+    "only": "فقط|الا |سوي|حصر|مجرد|وحد|وحيد|فحسب|لا غير", "may": "قد|ربما|يمكن|حتمل|يجوز|تستطيع|يحق|مايو", "often": "غالب|عاده|كثير|احيان", "still": "زال|بعد|ما زل|الان|حتي", "even": "حتي|ولو|وان|رغم|بل", "always": "دائم|دوما|دوام|كل مره",
+    "automatically": "تلقائ|اتومات|الي", "permanently": "نهائ|دائم|للابد|رجعه", "immediately": "فور|حال|مباشر|الان",
+    "easily": "سهول|سهل|يسر", "before": "قبل|مسبق|سابق", "after": "بعد|لاحق|عقب|انته|حين|عند|اثر", "first": "اول|قبل|بدايه",
+    "or": "او|ام|اما|سواء", "import": "ستير|ستور", "export": "صدير|صدر", "enable": "فعيل|فعل|مكين|سماح|شغيل|شغل|تيح|تاح",
+    "disable": "عطيل|عطل|لغا|لغ|يقاف|وقف", "hide": "خف", "low": "منخفض|انخفاض|قليل|ادني|ضعيف|ضعف|هدوء|نفاد|قل", "high": "عال|رتف|اعلي",
+    "minutes?": "دقيق|دقائق|دقايق", "hours?": "ساع", "days?": "يوم|ايام", "weeks?": "سبوع|سابيع", "months?": "شهر|شهور",
+    "three": "ثلاث|3", "four": "اربع|4", "five": "خمس|5", "six": "ست|6", "seven": "سبع|7", "eight": "ثمان|8", "nine": "تسع|9", "ten": "عشر|10",
+}
+# "Not" said outright, and the softer words that can stand for it on the other side (failed, missing, unlisted).
+NOT_EN = re.compile(r"\b(?:not|no|never|without|cannot|none|nothing|nobody|neither|nor)\b|n['’]t\b", re.I)
+SOFT_EN = re.compile(r"\b(?:fail\w*|errors?|problem|wrong|offline|missing|empty|avoid\w*|prevent\w*|only|unless|except|until|still|lost|lose|other than|non-?\w*|"
+                     r"un(?!til|der|i[tqv]|ion)\w{3,}|dis(?!play|cuss|cover|k)\w{3,}|(?:in|im|il|ir|mis)(?:correct|activ|complete|valid|sufficient|accessible|consistent|"
+                     r"compatible|eligible|visible|possible|legal|revers|config|match|read)\w*)\b", re.I)
+NOT_AR = re.compile(r"(?<![\u0621-\u064a])[وفب]?ل?(?:لا(?! (?:يزال|تزال|زال|بد|سيما))|لم|لن|ليس(?:ت|وا)?|لست|لسنا|غير|دون|بدون|عدم|بلا|لا(?:يوجد|توجد|يمكن))(?![\u0621-\u064a])")
+SOFT_AR = re.compile(r"عذر|فشل|خطا|خاطي|فقد|فقود|ينقص|فارغ|مجهول|جنب|الغا|عطيل|عطل|منع|يقاف|حظر|زال|(?<![ء-ي])الا(?![ء-ي])|سوي|فقط|مشكل|ناقص|نفصل|مردود|رفض|حتي")
+AFTER_ONE = re.compile(r"(?<![\u0621-\u064a])(?:جميع|كل|كافة|بعض|من|إلى|على|في|عن|مع|بين|غير|لدى|بعد|حول|معظم) ([\u0621-\u064a]+)ون(?![\u0621-\u064a])")
+AFTER_THERE_IS = re.compile(r"(?<![\u0621-\u064a])(?:لا ?)?(?:يوجد|توجد|سيظهر|يظهر|ستظهر) (?:هنا )?([\u0621-\u064a]+)ين(?![\u0621-\u064a])")
+ICU_ARG = re.compile(r"\{\s*[\w.]+\s*,\s*(?:number|date|time)\b[^{}]*\}")
+
+
+def folded(s):
+    return re.sub("[أإآٱ]", "ا", plain(s)).replace("ة", "ه").replace("ى", "ي").replace("ئ", "ي").replace("ؤ", "و")
+
+
+def branches(s):
+    """The text of each plural branch of an ICU message, without the placeholders in it."""
+    text, out = ICU_ARG.sub(" ", s), {}
+    for m in re.finditer(r"(" + "|".join(PLURALS) + r")\s*\{((?:[^{}]|\{[^{}]*\})*)\}", text):
+        out[m.group(1)] = " ".join(plain(PLACEHOLDER.sub(" ", m.group(2))).replace("#", " ").split())
+    return out
+
+
+def usual_words(rows, least=6):
+    """Strings whose English has a word this app nearly always translates the same way, and whose Arabic
+    has that translation nowhere: another term, a word left out, or a different meaning."""
+    vocab = vocabulary(rows)
+    data = [(f, k, en_roots(ICU_ARG.sub(" ", e)), {ar_root(w, vocab) for w in ar_words(a)}, folded(a), e, a)
+            for f, k, e, a in rows if e and a and AR_WORD.search(a)]
+    in_all, forms, where = collections.Counter(), collections.defaultdict(collections.Counter), collections.defaultdict(list)
+    for i, row in enumerate(data):
+        in_all.update(row[3])
+        for w in ar_words(row[6]):
+            forms[ar_root(w, vocab)][re.sub("^ال", "", w)] += 1
+        for w in row[2] - GENERAL:
+            where[w].append(i)
+    out = []
+    for word, ids in where.items():
+        if len(ids) < least:
+            continue
+        left, usual = list(ids), []
+        while left and len(usual) < 4:
+            c = collections.Counter(r for i in left for r in data[i][3])
+            good = [r for r in c if c[r] >= max(3, 0.05 * len(ids)) and sum(r in data[i][3] for i in ids) >= 0.5 * in_all[r]]
+            if not good:
+                break
+            best = max(good, key=lambda r: (c[r], r))
+            shown = forms[best].most_common(1)[0][0]
+            usual.append((shown, c[best]))
+            # Any word that contains the usual one counts: لصفك has صف in it.
+            left = [i for i in left if best not in data[i][3] and folded(shown).rstrip("ه") not in data[i][4]]
+        if usual and len(left) <= 0.2 * len(ids):
+            for i in left:
+                f, k, _, _, _, e, a = data[i]
+                out.append((f, k, "usual word missing", f"“{word}” is {' / '.join(w for w, _ in usual)} in {len(ids) - len(left)} of {len(ids)}: {show(e, 80)} | {show(a, 80)}"))
+    return out
+
+
+def typos(rows):
+    """Words that differ by a hamza, ة/ه or one missing letter from a word the app uses often."""
+    bare_word = lambda w: re.sub("^(?:وال|بال|لل|ال|و|ب|ل)(?=...)", "", w)
+    count = collections.Counter(bare_word(w) for _, _, _, a in rows if a for w in ar_words(a))
+    alike, shorter = collections.defaultdict(collections.Counter), {}
+    for w, n in count.items():
+        alike[re.sub("ء", "", folded(w))][w] += n
+        if n >= 8 and len(w) >= 6:
+            for i in range(1, len(w) - 1):
+                shorter.setdefault(w[:i] + w[i + 1:], w)
+    out = []
+    for f, k, _, a in rows:
+        for w in dict.fromkeys(ar_words(a or "")):
+            s = bare_word(w)
+            top, n = alike[re.sub("ء", "", folded(s))].most_common(1)[0]
+            if len(s) >= 4 and top != s and n >= 3 and n >= 3 * count[s]:
+                out.append((f, k, "spelling", f"{w}: elsewhere {top} ({n} times)"))
+            elif count[s] == 1 and len(s) >= 5 and s in shorter and not s.endswith(("ا", "ي")) and ar_root(s) != ar_root(shorter[s]):
+                out.append((f, k, "spelling", f"{w}: is it {shorter[s]}?"))
+    return out
+
+
+def suspects(rows):
+    """Strings a script can't be sure about but a reader should look at again."""
+    out, vocab = usual_words(rows) + typos(rows), {w for _, _, _, a in rows if a for w in ar_words(a)}
+    for f, k, e, a in rows:
+        if not a or not AR_WORD.search(a):
+            continue
+        for rule, right in ((AFTER_ONE, "ين"), (AFTER_THERE_IS, "ون")):
+            for m in rule.finditer(plain(a)):
+                if any(w + right in vocab for w in (m.group(1), "ال" + m.group(1), m.group(1)[2:])):
+                    out.append((f, k, "case ending", f"{m.group(0)}: probably {m.group(1)}{right}"))
+        b = branches(a) if ICU_PLURAL.search(a) else {}
+        if b.get("few") and b["few"] in (b.get("one"), b.get("many")):
+            out.append((f, k, "plural form", f"3 to 10 has the same noun as {'1' if b['few'] == b.get('one') else '11 to 99'}: {show(a)}"))
+        if b.get("other") and b["other"] != b.get("one") and b["other"] == b.get("few"):
+            out.append((f, k, "plural form", f"100 has the same noun as 3 to 10: {show(a)}"))
+        elif b.get("other") and b["other"] == b.get("many") and re.search("[\u0621-\u064a]ا(?= |$)", b["other"].split(" ")[0] + " "):
+            out.append((f, k, "plural form", f"100 has the same noun as 11 to 99: {show(a)}"))
+        if not e:
+            continue
+        both = f"{show(e, 90)} | {show(a, 90)}"
+        en, ar = bare(ICU_ARG.sub(" ", e)), folded(bare(ICU_ARG.sub(" ", a)))
+        lost = [re.sub(r"\W", "", w) for w, letters in SMALL.items() if re.search(rf"\b{w}\b", en, re.I) and not re.search(folded(letters), ar)]
+        if "or" not in lost and len(re.findall(r"\bor\b", en, re.I)) > len(re.findall(r"(?<![\u0621-\u064a])(?:او|ام|اما|سواء|والا)(?![\u0621-\u064a])", ar)):
+            lost.append("or")
+        if lost:
+            out.append((f, k, "small word lost", f"{', '.join(lost)}: {both}"))
+        if not ICU_PLURAL.search(e) and not ICU_PLURAL.search(a):
+            n_en, n_ar = len(NOT_EN.findall(en)), len(NOT_AR.findall(plain(bare(a))))
+            if re.search(r"\bchang|\bedit|\bmodif", en, re.I):
+                n_ar = len(NOT_AR.findall(re.sub("غير", "", plain(bare(a)))))
+            if re.search(r"\bonly\b", en, re.I) and n_ar > n_en and re.search(r"(?<![ء-ي])الا(?![ء-ي])", ar):
+                n_ar -= 1  # لا … إلا is "only"
+            all_en, all_ar = n_en + len(SOFT_EN.findall(en)), n_ar + len(SOFT_AR.findall(ar))
+            if n_en != n_ar and abs(all_en - all_ar) > (0 if max(all_en, all_ar) <= 3 else 1):
+                out.append((f, k, "not", f"the English says not {n_en} time(s), the Arabic {n_ar}: {both}"))
+            parts = lambda s: len([x for x in re.split(r"[.!?؟](?:\s|$)|\n", s) if re.search(r"\w\w", x)])
+            if parts(en) > parts(a) and parts(en) > 1 or parts(a) > parts(en) > 0:
+                out.append((f, k, "sentence count", both))
+    return out
+
+
 def main(argv):
-    if not argv or argv[0] not in ("check", "terms", "pairs"):
+    if not argv or argv[0] not in ("check", "terms", "pairs", "suspects"):
         print(__doc__.strip())
         return 2
     flags = [a for a in argv if a == "--all"]
     argv = [a for a in argv if a != "--all"]
-    command, paths, opt = argv[0], [], {"--terms": None, "--min": "4", "--start": "1", "--count": "150"}
+    command, paths, opt = argv[0], [], {"--terms": None, "--min": "4", "--start": "1", "--count": "150", "--since": None}
     rest = iter(argv[1:])
     for a in rest:
         name, _, value = a.partition("=")
@@ -380,7 +556,11 @@ def main(argv):
         end = min(start - 1 + count, len(pairs))
         print(f"-- {start} to {end} of {len(pairs)}. " + ("End." if end >= len(pairs) else f"Next: --start {end + 1}"))
         return 0
-    found = check(rows, dupes, load_terms(opt["--terms"]) if opt["--terms"] else {})
+    terms = load_terms(opt["--terms"]) if opt["--terms"] else {}
+    find = suspects if command == "suspects" else lambda r: check(r, dupes, terms)
+    found = find(rows)
+    if opt["--since"]:
+        found = only_new(found, rows, load_at(opt["--since"], rows, *paths), find)
     for kind, group in collections.OrderedDict((k, [x for x in found if x[2] == k]) for k in dict.fromkeys(x[2] for x in found)).items():
         print(f"## {kind} ({len(group)})")
         shown = group if "--all" in flags else group[:LIST_MAX]
@@ -389,7 +569,7 @@ def main(argv):
         if len(group) > len(shown):
             print(f"  … and {len(group) - len(shown)} more: run again with --all")
     print(f"{len(found)} finding(s) in {sum(1 for r in rows if r[3])} Arabic strings")
-    return 1 if found else 0
+    return 1 if found and command == "check" else 0
 
 
 if __name__ == "__main__":

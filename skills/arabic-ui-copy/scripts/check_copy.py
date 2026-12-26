@@ -125,7 +125,8 @@ UNIVERSAL = {"Latin question mark after Arabic: use ؟", "Latin comma between Ar
              "Hebrew or CJK characters in Arabic text",
              "Latin letters glued to Arabic: add a space (باستخدام Apple Pay)",
              "Numbers 11-99 take a singular with tanween: 11 متابعًا, not 11 متابع", "Space before ؟ ، ؛: remove it",
-             "جاري: write جارٍ (جارٍ الحفظ…)"}
+             "جاري: write جارٍ (جارٍ الحفظ…)", "Numbers 3-10 take the plural: 10 ثوانٍ, not 10 ثانية",
+             "لا stuck to its verb: لا يوجد, not لايوجد"}
 
 # Nouns after which a digit is a label (الخطوة 1, الإصدار 2), not a count.
 LABEL_NOUNS = ["رقم", "الخطوة", "الصفحة", "الإصدار", "المستوى", "المرحلة", "الجزء", "الفصل", "الدرس", "البند"]
@@ -160,6 +161,10 @@ RULES = [
      re.compile(r"(?<![\d.,/:\-–ء-ي])(?<!إلى )(?<!حتى )" + NOT_LABEL + r"[12]\s+(?!من\s|إلى\s|حتى\s|[-–]\s*\d|"
                 + MONTHS + r"(?![ء-ي])|" + CURRENCIES + r"(?![ء-ي]))[ء-ي]"), True),
     ("Numbers 3-10 take the plural: 5 ملفات, not 5 ملفًا", re.compile(r"(?<![\d.,/:])" + NOT_LABEL + r"(?:[3-9]|10)\s+[ء-ي]+(?:ًا|اً)(?![ء-ي])"), False),
+    ("Numbers 3-10 take the plural: 10 ثوانٍ, not 10 ثانية",
+     re.compile(r"(?<![\d.,/:])" + NOT_LABEL + r"(?:[3-9]|10)\s+(?:ثانية|دقيقة|ساعة|يوم|أسبوع|شهر|سنة|عام|مرة|محاولة|رسالة|صفحة|صورة|نتيجة|نقطة"
+                r"|مهمة|ملف|مستخدم|عنصر|حرف|طلب|منتج|عضو)(?![ء-ي])"), True),
+    ("لا stuck to its verb: لا يوجد, not لايوجد", re.compile(r"(?<![ء-ي])[وف]?لا(?:[يت]وجد|[يت]مكن|[يت]زال|[يت]توفر|[يت]تطلب)"), True),
     ("Numbers 11-99 take the singular: 15 ملفًا, not 15 ملفات", re.compile(r"(?<![\d.,/:])" + NOT_LABEL + r"(?:1[1-9]|[2-9]\d)\s+(?!من\s|إلى\s)[ء-ي]{2,}ات(?![ء-ي])"), True),
     ("People after 3-10 take the genitive plural: 3 مستخدمين, not 3 مستخدمون", re.compile(r"(?<![\d.,/:])(?:[3-9]|10)\s+(?!مليون)م[ء-ي]{2,}ون(?![ء-ي])"), True),
     ("A non-human plural takes a feminine singular adjective: إشعارات غير مقروءة", re.compile(r"[ء-ي]{2,}ات\s+غير\s+[ء-ي]+ين(?![ء-ي])"), True),

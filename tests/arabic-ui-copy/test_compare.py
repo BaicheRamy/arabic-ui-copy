@@ -103,5 +103,91 @@ a, b = c.ar_root("وكلاء", {"وكيل"}), c.ar_root("وكيل", {"وكيل"}
 ok("the first letter of a word is not a prefix", a.startswith("و") and b.startswith("و"), (a, b))
 ok("broken plural", c.ar_root("الروابط") == c.ar_root("رابط"), (c.ar_root("الروابط"), c.ar_root("رابط")))
 
+# suspects: (name, english, arabic, text the report must contain, or None for no findings)
+SUSPECTS = [
+    ("clean", "Delete only the selected file.", "احذف الملف المحدد فقط.", None),
+    ("lost only", "Only admins can invite people", "يمكن للمشرفين دعوة الأشخاص", "only: "),
+    ("only said another way", "Only admins can invite people", "لا يدعو الأشخاص إلا المشرفون", None),
+    ("lost or", "Invite people by name or email", "ادعُ الأشخاص بالاسم", "or: "),
+    ("lost permanently", "This will permanently delete the file", "سيؤدي هذا إلى حذف الملف", "permanently: "),
+    ("lost may", "This may take a while", "يستغرق هذا بعض الوقت", "may: "),
+    ("lost not", "Do not close this window", "أغلق هذه النافذة", "## not (1)"),
+    ("not said by failure", "Could not save the file", "تعذّر حفظ الملف", None),
+    ("not kept", "You can't undo this", "لا يمكنك التراجع عن هذا", None),
+    ("change is not a negative", "Change password", "غيّر كلمة المرور", None),
+    ("left is not a negative", "Move to the left", "انقل إلى اليسار", None),
+    ("lost sentence", "File deleted. You can restore it for 30 days.", "حُذف الملف مع إمكانية استعادته لمدة 30 يومًا", "## sentence count (1)"),
+    ("few takes the plural", "{n, plural, one {# file} other {# files}}",
+     "{n, plural, zero {لا ملفات} one {ملف واحد} two {ملفان} few {# ملفًا} many {# ملفًا} other {# ملف}}", "3 to 10 has the same noun as 11 to 99"),
+    ("100 takes the singular", "{n, plural, one {# file} other {# files}}",
+     "{n, plural, zero {لا ملفات} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملفات}}", "100 has the same noun as 3 to 10"),
+    ("right plurals", "{n, plural, one {# file} other {# files}}",
+     "{n, plural, zero {لا ملفات} one {ملف واحد} two {ملفان} few {# ملفات} many {# ملفًا} other {# ملف}}", None),
+]
+for name, en, ar, want in SUSPECTS:
+    code, out = run(["suspects"], {"a": en}, {"a": ar})
+    ok("suspects: " + name, code == 0 and (want in out if want else "## " not in out), out)
+
+nouns = ["ملف", "مجلد", "عضو", "فريق", "تقرير", "قالب", "رابط", "تطبيق"]
+en = {f"k{i}": f"Delete {w}" for i, w in enumerate("file folder member team report template link app".split())}
+ar = {f"k{i}": f"حذف {w}" for i, w in enumerate(nouns)}
+code, out = run(["suspects"], en, ar)
+ok("suspects: the usual word everywhere is quiet", "usual word" not in out, out)
+ar["k3"] = "أرشفة فريق"
+code, out = run(["suspects"], en, ar)
+ok("suspects: the string without the usual word is named", "## usual word missing (1)" in out and "k3" in out, out)
+
+en = {f"k{i}": f"Member {i}" for i in range(6)}
+ar = {f"k{i}": "جميع الأعضاء المستخدمين" for i in range(5)}
+ar["k5"] = "جميع المستخدمون"
+code, out = run(["suspects"], en, ar)
+ok("suspects: case ending after جميع", "probably المستخدمين" in out, out)
+
+en = {f"k{i}": "Open the settings page" for i in range(6)}
+ar = {f"k{i}": "افتح صفحة الإعدادات" for i in range(5)}
+ar["k5"] = "افتح صفحة الاعدادات"
+code, out = run(["suspects"], en, ar)
+ok("suspects: a hamza unlike the rest of the app", "elsewhere" in out and "الاعدادات" in out, out)
+
+# --since: only what changed since a commit
+import subprocess
+with tempfile.TemporaryDirectory() as d:
+    git = lambda *a: subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@example.com", *a], capture_output=True, check=True)
+    folders = [os.path.join(d, "locales", x) for x in ("en", "ar")]
+
+    def write(en, ar, name="app.json"):
+        for folder, body in zip(folders, (en, ar)):
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, name), "w", encoding="utf-8") as f:
+                json.dump(body, f, ensure_ascii=False)
+
+    def since(command, paths=folders):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = c.main([command, *paths, "--since", "HEAD"])
+        return code, out.getvalue()
+
+    en = {"first": "Hello {name}", "f_one": "{{count}} file", "f_other": "{{count}} files", "a": "Do not close this page"}
+    ar = {"first": "مرحبًا", "f_one": "ملف واحد", "f_other": "{{count}} ملف", "a": "لا تغلق هذه الصفحة"}
+    write(en, ar)
+    git("init", "-q"); git("add", "."); git("commit", "-qm", "x")
+    code, out = since("check")
+    ok("since: old mistakes are quiet", code == 0 and "0 finding" in out, out)
+    write({**en, "new": "Save {n}"}, {**ar, "new": "حفظ", "a": "أغلق هذه الصفحة"})
+    code, out = since("check")
+    ok("since: a new mistake is reported alone", code == 1 and "app.json: new" in out and "first" not in out and "plural" not in out, out)
+    code, out = since("suspects")
+    ok("since: suspects in changed strings", code == 0 and "## not (1)" in out, out)
+    write({"b": "Save"}, {}, "more.json")
+    code, out = since("check")
+    ok("since: a file that is new", "more.json: b" in out, out)
+    code, out = since("check", [os.path.join(x, "app.json") for x in folders])
+    ok("since: two files", code == 1 and "- new: lost {n}" in out and "first" not in out, out)
+    try:
+        c.main(["check", *folders, "--since", "no-such-branch"])
+        ok("since: an unknown branch stops", False)
+    except SystemExit as e:
+        ok("since: an unknown branch stops", "no-such-branch" in str(e), e)
+
 print(f"{n} checks, {fails} failure(s)")
 sys.exit(1 if fails else 0)

@@ -2,6 +2,16 @@
 
 Versions follow semantic versioning: a major version changes a house rule, a minor version adds rules or coverage, a patch fixes wording or the checker.
 
+## 2.1.0 (2026-12-26)
+
+- **New: `compare.py suspects`** lists likely mistakes to look at again: the word the app usually uses is missing, "not", "only", "or" and other small words lost or added, a word one letter or hamza away from a common one, جميع المستخدمون, the wrong noun after 3 to 10 or after 100, and a sentence more or less than the English. It never fails a build.
+- **New: `--since main`** for `check` and `suspects` reports only the strings that changed since a commit or branch.
+- **New: a GitHub action** (`uses: BaicheRamy/arabic-ui-copy@v2.1.0`) that runs both on the strings a pull request changed, with no AI and no API key.
+- `check` no longer calls a string much shorter because of ICU arguments such as `{n, number}`.
+- `check_copy.py`, any style: 10 ثانية for 10 ثوانٍ, and لايوجد for لا يوجد.
+- SKILL.md: a term used everywhere that looks wrong goes in the report, not into every string; fixes are written page by page; every suspect is settled before the report.
+- Evidence: 170 hidden mistakes in two public apps, scored for each model with and without the skill.
+
 ## 2.0.0 (2026-12-26)
 
 The main job is now reviewing the Arabic an app already has, next to its English.
