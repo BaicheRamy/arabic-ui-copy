@@ -1,6 +1,8 @@
-# Examples: what agents write, and what to write instead
+# Examples in the house style: what agents write, and what to write instead
 
-Each pair shows a typical machine-translated or agent-written string, the house version, and why. Copy the pattern, not just the string.
+Each pair shows a typical machine-translated or agent-written string, the house version, and why. Copy the pattern, not just the string. They follow [house-style.md](house-style.md): in a project with its own terms, use its words.
+
+Contents: Buttons and links · Success, progress and errors · Forms · Empty states and dialogs · Settings and status · Counts · Feedback, support and messages · Punctuation, numbers and names · Money, deleting, permissions and flows
 
 ## Buttons and links
 
@@ -46,7 +48,7 @@ Each pair shows a typical machine-translated or agent-written string, the house 
 | Company (optional) | الشركة - اختياري | الشركة (اختياري) | House marker. |
 | Choose a payment method | اختر طريقة الدفع الخاصة بك | يُرجى اختيار طريقة الدفع | Helper text uses يُرجى + verbal noun, which also avoids gender. |
 | Search... | بحث... | ابحث | One word when the source is just "Search". |
-| Search name, page or country | ابحث | ابحث بالاسم أو الصفحة أو الدولة | Keep what the field searches. |
+| Search order number, customer or city | ابحث | ابحث برقم الطلب أو العميل أو المدينة | Keep what the field searches. |
 | We'll text you a code (helper text) | يُرجى إرسال رمز التحقق برسالة نصية | سنرسل لك رمز التحقق برسالة نصية | Helper text that informs is a statement; يُرجى is for instructions. |
 | First name, when it must be in Arabic script | الاسم الأول | اسمك الأول، بالعربية | Say which script when it matters, or users type it in Latin letters. |
 

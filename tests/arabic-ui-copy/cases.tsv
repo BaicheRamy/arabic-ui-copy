@@ -1,15 +1,19 @@
 # expected message fragment (or "none")	file extension	text
 Hamza on a connecting alif: إسم	.txt	أدخل إسمك قبل التنزيل
-Glossary: use تحميل instead of تنزيل	.txt	أدخل إسمك قبل التنزيل
-Glossary: use تحميل instead of تنزيل	.json	"s": "جارٍ التنزيل…"
-Glossary: use تحميل instead of تنزيل	.txt	للتنزيل انقر هنا
-Glossary: use فشل instead of فاشل	.txt	الحالة فاشلة
+Term: use تحميل instead of تنزيل	.txt	أدخل إسمك قبل التنزيل
+Term: use تحميل instead of تنزيل	.json	"s": "جارٍ التنزيل…"
+Term: use تحميل instead of تنزيل	.txt	للتنزيل انقر هنا
+Term: use فشل instead of فاشل	.txt	الحالة فاشلة
 Hamza on a connecting alif: إستمرار	.txt	زر الإستمرار
+Hamza on a connecting alif: أختيار	.txt	يمكنك أختيار اللغة
+Hamza on a connecting alif: إشتراك	.txt	إدارة الإشتراك
+Hamza on a connecting alif: إستعادة	.txt	إستعادة الحساب
+Hamza on a connecting alif: إنضمام	.txt	طلب الإنضمام
 Likely typo: انظم -> انضم	.txt	انظم إلينا الآن
-Glossary: use انقر instead of اضغط	.txt	اضغط على الزر
+Term: use انقر instead of اضغط	.txt	اضغط على الزر
 none	.txt	اضغط مع الاستمرار على الصورة
-Glossary: use اضغط مع الاستمرار	.txt	اضغط مطولًا على الصورة
-Glossary: use البريد الإلكتروني instead of إيميل	.txt	سجّل بالإيميل
+Term: use اضغط مع الاستمرار	.txt	اضغط مطولًا على الصورة
+Term: use البريد الإلكتروني instead of إيميل	.txt	سجّل بالإيميل
 Straight quotes around Arabic	.txt	لم نجد نتائج لـ"ساعة".
 Straight quotes around Arabic	.json	"q": "لم نجد نتائج لـ \"ساعة\""
 none	.json	["الاسم", "العمر"]
@@ -22,7 +26,7 @@ Calqued English phrasing	.txt	كم من المحتمل أن توصي بنا؟
 Relative time: house form is قبل	.txt	آخر تحديث منذ 5 دقائق
 Apology on a user-input error	.txt	عذرًا، عنوان البريد الإلكتروني غير صحيح.
 More than one exclamation mark	.txt	شكرًا!!
-Glossary: use كلمة السر instead of كلمة المرور	.txt	كلمة المرور الخاصة بك
+Term: use كلمة السر instead of كلمة المرور	.txt	كلمة المرور الخاصة بك
 Calqued possessive	.txt	كلمة المرور الخاصة بك
 Exclamation mark next to an error word	.txt	فشلت العملية!
 Exclamation mark next to an error word	.txt	يتعذر الحفظ الآن!
@@ -112,3 +116,5 @@ none	.txt	حجمه أكبر من 25 ميجابايت.
 none	.txt	بانتظار منذ 5 دقائق
 none	.txt	في الانتظار منذ 12 دقيقة
 Relative time: house form is قبل	.txt	نُشر منذ 3 ساعات
+none	.txt	إنشاء حساب في أستراليا عبر الإنترنت
+none	.txt	إستراتيجية الإنتاج وإنهاء الإعداد

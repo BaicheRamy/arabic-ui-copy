@@ -1,6 +1,6 @@
 # Sensitive states: money, deleting, permissions, and text you are given
 
-Read this when a string is about a payment or refund, deletes something, asks for a permission, or when you edit locale files or translate text someone pasted. Everything in SKILL.md still applies. A wrong word here costs the user money or data, so these rules beat brevity.
+Read this when a string is about a payment or refund, deletes something, asks for a permission, or when you edit locale files or translate text someone pasted. The examples are in the house style: in a project with its own terms, keep the facts and use its words. A wrong word here costs the user money or data, so these rules beat brevity.
 
 ## Payments and refunds
 

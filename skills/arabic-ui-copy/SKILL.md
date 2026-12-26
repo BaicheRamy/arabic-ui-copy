@@ -1,146 +1,102 @@
 ---
 name: arabic-ui-copy
-description: Write, translate or review Arabic interface text (buttons, form labels, errors, empty states, dialogs, toasts, status labels, navigation, rating and feedback prompts, support replies, and push, SMS and email notifications) so it reads as native product Arabic, not translated English. Use whenever a UI string is in Arabic or must be, for any product with lang="ar", dir="rtl", Arabic locale files, or an Arabic version of an English app.
+description: Review, fix, write or translate the Arabic in an app's interface. Reads the Arabic next to its English to find lost or changed meaning, one term translated two ways, wrong plural forms and broken placeholders, and keeps one term list for the project. Use when asked to check, review, audit, clean up or improve Arabic translations or locale files (ar.json, values-ar, ar.lproj), and whenever a button, label, error, empty state, dialog, notification or any other UI string is in Arabic or must be, for any product with lang="ar", dir="rtl" or an Arabic version of an English app.
 license: MIT
 metadata:
-  version: "1.3.0"
+  version: "2.0.0"
   author: BaicheRamy
 ---
 
 # Arabic UI copy
 
-House rules for Arabic interface text, set by a native Arabic product designer after comparing about 470 live strings from Apple, Google, Microsoft, Gulf government services, Arab commerce apps and Thmanyah. Where products disagree, these rules pick one answer. Follow them exactly; do not fall back to "what most apps do".
+Arabic can read well line by line and still be wrong for the app: a word that means something else in this product, a search field that no longer says what it searches, a tag called وسم on one page and علامة on the next. Those mistakes show only next to the English and across the whole app, so that is how to work.
 
-## How to work
+| The job | Go to |
+| --- | --- |
+| The app already has Arabic: check it, fix it, clean it up | Review |
+| New strings to write or translate | Write |
 
-1. Decide what the string is: button, link, label, placeholder, helper text, error, success, progress, empty state, dialog, status, navigation, rating prompt, support reply, notification, or marketing.
-2. Write it from the pattern for that type below. Do not translate the English word by word.
-3. Look up every product term in [references/glossary.md](references/glossary.md) and use the chosen term only. If the project has its own glossary or style sheet, its terms win: keep them, say where they differ from this glossary, and pass them to the checker with `--keep`.
-4. For a full screen or many strings, read [references/examples.md](references/examples.md) first: it shows the mistakes agents make most and the fixes. For rating or survey prompts, support or assistant replies, milestones, or SMS, push and email text, also read [references/feedback-and-messages.md](references/feedback-and-messages.md). For payments, deleting, permission prompts, locale files or pasted text, read [references/sensitive-states.md](references/sensitive-states.md); for undo toasts, onboarding, paywalls, subscriptions and screen-reader labels, read [references/flows.md](references/flows.md).
-5. If you are editing files, run `python3 scripts/check_copy.py <files or folders>` and fix what it reports, after reading the English: a flagged term can name another concept (إعادة تعيين for Reassign becomes إعادة إسناد, not إعادة ضبط).
-6. Before answering, go through the checklist at the end.
+## Rules for both, in any style
 
-## Voice
+1. **Keep the meaning.** Every fact, option, scope and reason in the English stays, and nothing is added. "Search order number, customer or city" is ابحث برقم الطلب أو العميل أو المدينة, not ابحث.
+2. **Keep the action.** Two Arabic verbs can look alike and do different things: reset is إعادة ضبط, reassign is إعادة إسناد. When a label moves to another place in the sentence, it still names the same action.
+3. **Keep the cause.** A problem with the user's file, link, key or access is not a system error: تعذّرت قراءة الملف, then what to check, not حدث خطأ. Finding nothing is not a failure either.
+4. **One meaning, one term.** And if the English uses one word for two things, each gets its own term: in a support tool, "agent" can be وكيل for the AI and عضو الفريق for the person.
+5. **One reading.** Vowel marks get missed, so a verb must be clear without them. تعلّم الكلمة on a finished word reads as the command "learn the word"; لم تُعَدّ reads as لم تعد, "no longer".
+6. **Ago or for.** Five minutes ago is قبل 5 دقائق or منذ 5 دقائق. Waiting for five minutes is بانتظار منذ 5 دقائق, never قبل.
+7. **Numbers change the noun**: ملف واحد · ملفان · 3 ملفات · 15 ملفًا · 100 ملف. One fixed noun after a number ({days} أيام) is wrong for most values. Read [references/plurals.md](references/plurals.md) for any string with a count.
+8. **Code stays code.** Placeholders, tags, ICU syntax and keys stay exactly as they are. A placeholder can move, never change. One exception: words or a language code inside it that the reader sees, like `timeString('en-US')` or `link("wallet extension")`. Change those if the app's other languages do; if you can't tell, report them.
+9. **One way of addressing the reader** in the whole app: one person, with the same gender choice everywhere. Text to all users at once, like release notes, uses the plural from start to end.
+10. **Punctuation and spelling**: ، ؛ ؟ with no space before them. No hamza on اسم، استخدام، اتصال، انتظار. Progress is جارٍ الحفظ, not جاري. No stretching with ـ.
 
-- **Register.** Modern Standard Arabic in the product. Light dialect is allowed only in marketing pages and onboarding, never in buttons, errors, forms or settings.
-- **No English loanwords.** Use the Arabic term (البريد الإلكتروني, not الإيميل; الرئيسية, not داشبورد). Brand and product names stay in Latin script (Apple Pay, Visa, iPhone), unless the name is an Arabic word (see Brand names).
-- **Address one person.** أهلاً بك, not أهلاً بكم. Text that speaks to all users at once (release notes, announcements, thanks to everyone) uses the plural throughout: أصبح بإمكانكم تثبيت المحادثات · شكرًا على ملاحظاتكم.
-- **Gender.** Prefer forms that address nobody in particular when they cost no extra length: a passive verb with a verbal noun (يُرجى إدخال الاسم) or a passive verb alone (أُرسل رمز التحقق). Short direct commands in the masculine singular are acceptable where a neutral form would be much longer (أدخل, جرّب, ابحث).
-- **A verb needs a clear subject.** When a passive or plain verb replaces تم + verbal noun, it must say what it is about and read one way without vowel marks: بلغت الباقة حدها, not بلغت الحد (you or she?); لم يكتمل إعداد الحساب, not لم يُعَدّ الحساب (reads as لم يعد). If no verb does both, keep تم: تمت مراجعة 3 من 5.
-- **One meaning, one term.** When the English uses one word for two things, give each its own Arabic term and use it in every string. In a support tool, agent can be وكيل for the AI and عضو الفريق for the person answering chats.
-- **Translate, don't add.** Do not add reasons, instructions, examples, roles or "now" that the source does not have, unless a pattern below requires it. Arabic UI text should stay about as long as the source; when in doubt, cut. Patterns and examples give the form, never the content: when you translate, keep what the source says (a source that says "Thanks for reaching out" gets thanks, not استلمنا طلبك). Don't drop anything either: every scope, option or fact in the source stays (Search name or email: ابحث بالاسم أو البريد الإلكتروني, not ابحث).
-- **Drop English possessives.** Write كلمة السر, not كلمة السر الخاصة بك; السلة, not سلتك الخاصة.
-- **Exclamation marks**: at most one, and only in welcomes, milestone success and thanks (أهلاً بك! · تهانينا على أول عملية بيع! · شكرًا على رأيك!). Never in routine success (حُفظت التغييرات), errors, warnings or dialogs.
-- **Apologise only for our own faults, and at most once.** The generic error is the house apology (عذرًا، حدث خطأ. يُرجى إعادة المحاولة.). A named failure (حدث خطأ أثناء…) and anything about the user's input carry no apology (هذا الحقل مطلوب, not عذرًا، هذا الحقل مطلوب). نعتذر is for support replies and incident notices where the user lost time or money, and the fix or next step follows in the same message.
-- **Don't repeat a button in the message.** Next to a Retry button, an error stops at what happened: حدث خطأ أثناء تحميل التعليقات + أعد المحاولة. Without a button, the message says what to do.
-- **Please depends on the surface.** Instructions in helper text and errors: يُرجى + verbal noun (يُرجى إدخال رمز التحقق), formal and gender-neutral. Helper text that only informs is a plain statement (سنرسل لك رمز التحقق برسالة نصية). Conversational surfaces (onboarding, support chat, assistant replies, survey invitations, invitations in empty states): من فضلك or الرجاء is fine. Short field commands and buttons: no please at all (أدخل، ابحث).
+Payments, deleting, permissions, or text someone pasted: read [references/sensitive-states.md](references/sensitive-states.md) first. After a payment timeout, for example, never tell the user to pay again.
 
-## Patterns by string type
+## Review
 
-| Type | Pattern | Example |
-| --- | --- | --- |
-| Button (default) | Verbal noun | حفظ · إضافة · حذف · استمرار · إتمام الطلب · عرض الكل |
-| Button inviting or recovering | Imperative, only for these cases: sign in, sign up, retry, confirming a destructive action | سجّل دخولك · سجّل الآن · أعد المحاولة · نعم، احذف |
-| "Now" | Only in marketing call-to-action buttons and in the sign-up invitation سجّل الآن; never in other product buttons | اشترِ الآن · سجّل الآن |
-| Instruction (helper text that asks the user to act) | يُرجى + verbal noun (see "Please" above) | يُرجى اختيار طريقة الدفع |
-| Informational helper text | A plain statement, in the we-form when the product acts | سنرسل لك رمز التحقق برسالة نصية |
-| Success | Passive past verb, mark the passive with a damma. When a process finishes, اكتمل + verbal noun reads better | حُفظت التغييرات · حُذف المشروع · أُرسل رمز التحقق · اكتمل الدفع · اكتمل الرفع |
-| Action failed | Something broke on our side: حدث خطأ أثناء + verbal noun + object, without عذرًا. A known cause goes in its own short sentence after it. The cause may be the user's (their file, link or access) or nothing was found: تعذّر + verbal noun, then what to check | حدث خطأ أثناء حفظ التغييرات · حدث خطأ أثناء رفع الملف. حجمه أكبر من 25 ميجابايت. · تعذّرت قراءة الملف. يُرجى التأكد من أنه غير تالف. |
-| Generic error | Fixed string | عذرًا، حدث خطأ. يُرجى إعادة المحاولة. |
-| Error with a fix | What happened or why, then what to do, only when the user can act on it. At most two short sentences; never repeat a word across them | الصورة أكبر من 25 ميجابايت. يُرجى اختيار ملف أصغر. |
-| No connection | Fixed string | تحقّق من اتصالك بالإنترنت ثم حاول مرة أخرى |
-| Session expired | Fixed string: the reason in the user's terms, then the next step | لحمايتك، سجّلنا خروجك. سجّل الدخول للمتابعة. |
-| Progress | جارٍ + verbal noun + ellipsis character | جارٍ الحفظ… · جارٍ التحميل… |
-| Empty list | If the user can create the item on this screen: an invitation, then a verbal-noun button. Otherwise: what is missing + بعد | ابدأ بإنشاء أول مشروع + إنشاء مشروع · لا توجد منتجات في السلة بعد |
-| No search results | Name the query, suggest the next step | لم نجد نتائج لـ«ساعة». جرّب كلمة أخرى. |
-| Destructive dialog | Title: هل أنت متأكّد من + verbal noun؟ Body: what goes, and لا يمكن التراجع عن ذلك if it's final. Buttons: نعم، + imperative / إلغاء | هل أنت متأكّد من حذف المشروع؟ · سيُحذف المشروع وكل ملفاته، ولا يمكن التراجع عن ذلك. · نعم، احذف · إلغاء |
-| Confirmation dialog (not destructive) | Title: هل تريد + verbal noun؟ Buttons: the action as a verbal noun / إلغاء | هل تريد تسجيل الخروج؟ · تسجيل الخروج · إلغاء |
-| Required field | Fixed string | هذا الحقل مطلوب |
-| Invalid value | Say what to enter. Show an example only for a format (phone, email, date), never an invented code, name or amount | أدخل رقم هاتف صحيحًا، مثل 05XXXXXXXX · قسيمة الخصم غير صالحة |
-| Optional field | Label then (اختياري) | الاسم (اختياري) |
-| Search placeholder | ابحث alone when the source is just "Search"; otherwise keep what it searches | ابحث · ابحث بالاسم أو البريد الإلكتروني |
-| Status labels | Fixed set | معلّق · قيد المراجعة · مكتمل · فشل |
-| Rating question | ما مدى + رضاك عن / احتمال أن توصي بـ / سهولة + object؟ Label both scale ends in words | ما مدى رضاك عن إتمام الطلب؟ · غير راضٍ إطلاقًا … راضٍ جدًا |
-| Milestone success | Warm, one exclamation mark; تهانينا in the product | تهانينا على أول عملية بيع! |
-| Support reply | Acknowledge, then the next step and when, only from facts the source gives. A vague source time stays vague (قريبًا) | استلمنا طلبك وسنردّ عليك خلال 24 ساعة. |
-| Counts with a noun | Arabic plural rules, never one form for every number (see "Counts and plurals") | ملف واحد · ملفان · 3 ملفات · 15 ملفًا · 100 ملف |
+Copy this list and tick it off:
 
-## Terms that cause the most mistakes
-
-Full list in the glossary. These are the ones agents get wrong by default:
-
-- Password: **كلمة السر** (not كلمة المرور)
-- Download / upload: **تحميل / رفع** (not تنزيل)
-- Delete / remove: **حذف** destroys data; **إزالة** takes an item out of a list and keeps it
-- Turn on / off: **تفعيل / إيقاف**
-- Dark mode: **الوضع الليلي**
-- Two-step verification: **المصادقة الثنائية**
-- Cancel: **إلغاء**; undo: **تراجع**
-- Help center: **مركز الدعم**; learn more: **قراءة المزيد**
-- Phone number: **رقم الهاتف**
-- Discount code: **قسيمة الخصم**; checkout: **إتمام الطلب**
-- Click, in help text: **انقر**; long press: **اضغط مع الاستمرار** (the only اضغط)
-- Online: **عبر الإنترنت** for a channel, **متّصل** for presence
-- Feedback: **آراء** (رأيك to one person: شاركنا رأيك); survey: **استطلاع**; chatbot or assistant: **المساعد** (its first message says it's automated: أنا المساعد الآلي في {app}); support chat: **المحادثة**
-
-## Counts and plurals
-
-Arabic has six plural forms, chosen by the number. A single string like "{n} ملفات" is wrong for most numbers. With digits, the noun changes as follows (CLDR categories, as returned by `Intl.PluralRules('ar')`):
-
-| Category | Numbers | Pattern | ملف (file) | رسالة (message) |
-| --- | --- | --- | --- | --- |
-| zero | 0 | A sentence, no digit | لا توجد ملفات | لا توجد رسائل |
-| one | 1 | Singular + واحد, no digit | ملف واحد | رسالة واحدة |
-| two | 2 | Dual, no digit | ملفان (subject) · ملفين (after a verbal noun or preposition) | رسالتان · رسالتين |
-| few | 3-10, 103-110… | Digit + plural | 3 ملفات | 3 رسائل |
-| many | 11-99, 111-199… | Digit + singular with tanween; nothing added after ة | 15 ملفًا | 15 رسالة |
-| other | 100-102, 200, 1000… and decimals | Digit + singular | 100 ملف | 100 رسالة |
-
-- 101 and 102 are "other" too: 101 ملف, 102 ملف.
-- Never write a number in words except واحد and the dual; digits avoid the gender agreement of ثلاثة/ثلاث.
-- **Adjectives agree with the form the number chose.** A non-human plural takes a feminine singular adjective: 3 إشعارات غير مقروءة. With 11-99 the adjective follows the singular: 15 ملفًا جديدًا · 11 إشعارًا غير مقروء. The dual takes a dual adjective: إشعاران غير مقروءين. واحد comes last: رسالة جديدة واحدة.
-- **People take the genitive plural after 3-10**: 3 مستخدمين, not 3 مستخدمون; then 15 مستخدمًا and 100 مستخدم.
-- Never use a bracketed ending such as ملف(ات) or رسالة/رسائل.
-- **Live counts** (followers, posts, views) need the same forms. If the code can't choose one, write the count as a label: المتابعون: 11, not 11 متابع.
-- In code, keep six forms per message, not per noun: the dual and plural change with their place in the sentence (حُدِّد ملفان · جارٍ رفع ملفين). Pick the form with `new Intl.PluralRules('ar').select(n)`:
-
-```js
-const selected = { zero: 'لم يُحدَّد أي ملف', one: 'حُدِّد ملف واحد', two: 'حُدِّد ملفان', few: 'حُدِّد {n} ملفات', many: 'حُدِّد {n} ملفًا', other: 'حُدِّد {n} ملف' };
-const label = (n) => selected[new Intl.PluralRules('ar').select(n)].replace('{n}', n.toLocaleString('en-US'));
+```
+- [ ] 1. Files, product, readers, existing style
+- [ ] 2. Check and terms scripts
+- [ ] 3. Term list saved
+- [ ] 4. Every pair read
+- [ ] 5. Fixes applied and re-read (only if fixing was asked)
+- [ ] 6. Report
 ```
 
-ICU MessageFormat does the same: `{count, plural, zero {لم يُحدَّد أي ملف} one {حُدِّد ملف واحد} two {حُدِّد ملفان} few {حُدِّد # ملفات} many {حُدِّد # ملفًا} other {حُدِّد # ملف}}`. Format `#` with a Latin-digit locale (see "In code" under Numbers).
+**1. Learn the app.** Find the English and Arabic files, what the product does, who its Arabic readers are, and any style sheet or term list it already has. That one wins over everything here except rules 1 to 8.
 
-## Spelling, marks and punctuation
+**2. Run the scripts** from this skill's folder. They take two files or two folders:
 
-- **Shadda on verbs and participles** (سجّل، تحقّق، حُدِّد، معلّق، مفعّل، متّصل), not on nouns and adjectives that read one way without it (كلمة السر، مرة، أول، الإلكتروني، التحقق). Other vowel marks only where they prevent a misreading: the passive damma (حُفظت), tanween on adverbs (عذرًا، صحيحًا).
-- **Hamza strictly.** Words that start with a connecting alif take no hamza: اتصل، اكتشف، اختر، ابحث، استمرار، انضم، اسم. In user-written content, flag a slip but do not change it.
-- **Arabic punctuation**: ، ؛ ؟ in Arabic text, never , ; ? and no space before them.
-- **No tatweel** (ـ) in UI text: تابع, not تابــع. It breaks search and copy-paste. Only a one-letter prefix before a quote, a Latin word or a digit keeps it (لـ«ساعة»، بـApple Pay).
-- **Quotation marks**: guillemets « », not curly “ ” and not straight "".
-- **Ellipsis**: the single character … not three dots.
-- **Full stop**: none on labels, buttons, titles, helper text, toasts, banners and one-sentence errors (هذا الحقل مطلوب · حُفظت التغييرات). A full stop in body text, chat and support replies, and any message of two or more sentences (عذرًا، حدث خطأ. يُرجى إعادة المحاولة.).
+```bash
+python3 scripts/compare.py check  <english> <arabic>   # missing, untranslated, placeholders, plurals, same English written two ways, no English
+python3 scripts/compare.py terms  <english> <arabic>   # how each repeated word is translated, with counts
+python3 scripts/check_copy.py     <arabic>             # punctuation, hamza, number agreement
+```
 
-## Numbers, dates and names
+The scripts can't judge meaning: most mistakes are found by reading.
 
-- **Market**: these rules follow Gulf and Egyptian readers. `Intl` writes a decimal comma for the Maghreb and Lebanon (1.234,5 in `ar-DZ`, `ar-MA`, `ar-LB`) and other month names in Algeria and Tunisia (جانفي) and in the Levant and Iraq (كانون الثاني). A product only for those markets formats with its own locale, and the decimal-comma rule and month list below don't apply.
-- **Digits**: Western 0-9 everywhere, including inside Arabic sentences.
-- **Decimals and thousands**: decimal point and a thousands comma, as Gulf users read them: 1,234.5 and 12,500 ر.س. Never a decimal comma: to a Gulf reader the comma marks thousands, so 2,500 means two thousand five hundred, never two and a half.
-- **Time**: digits then صباحًا or مساءً: 3:00 مساءً.
-- **Dates**: Gregorian unless the product uses Hijri. Day, month name, year, no comma: 5 مارس 2026; with a weekday: الخميس، 5 مارس 2026. Months: يناير، فبراير، مارس، أبريل، مايو، يونيو، يوليو، أغسطس، سبتمبر، أكتوبر، نوفمبر، ديسمبر. A Hijri date ends in هـ.
-- **Relative time**: قبل + count, with the plural rules: قبل دقيقة واحدة · قبل دقيقتين · قبل 5 دقائق · قبل 11 دقيقة. الآن for just now, أمس for yesterday. Never منذ with مضت. منذ stays for how long something has lasted: بانتظار منذ 5 دقائق.
-- **In code**, format with `Intl` and a Latin-digit locale: `new Intl.DateTimeFormat('ar-u-ca-gregory-nu-latn', { dateStyle: 'long' })` and `new Intl.RelativeTimeFormat('ar-u-nu-latn', { numeric: 'auto' })` give the forms above. Locales such as ar-SA and ar-EG print Arabic-Indic digits unless you add `-u-nu-latn`.
-- **Brand names**: Latin script, never transliterated (Apple Pay, not أبل باي). A product or plan whose name is an Arabic word or has an official Arabic name is written in Arabic: رفيد, not Rafeed; الباقة الاحترافية, not باقة Pro. Wrap Latin text inside Arabic in a bidi isolate in the component (`<bdi>` or `dir="auto"` on its element), never as markup inside a translation string.
+**3. Settle the terms before you read.** From the terms output, take each product noun and action that repeats:
 
-## Checklist before answering
+- One meaning with two Arabic terms (وسم 18 · علامة 4): the one the app uses more wins, unless it is wrong.
+- One English word for two things: look at the keys, decide which strings mean which, and give each its own row.
 
-- [ ] Every product button is a verbal noun, unless it is sign in, sign up (سجّل الآن), retry or a destructive confirmation.
-- [ ] Every term matches the glossary, or the project's own where it has one; one Arabic term per meaning; no loanwords; no "الخاص بك".
-- [ ] Success uses a passive verb or اكتمل; errors say what to do only when the user can act and no button already says it; no exclamation mark in errors.
-- [ ] Nothing added that the source does not say and nothing it says dropped; no invented example values; no longer than it needs to be.
-- [ ] Arabic punctuation, « » quotes, single-character ellipsis.
-- [ ] Shadda on verbs and participles; no hamza on connecting alif.
-- [ ] Western digits; 1,234.5 format; dates like 5 مارس 2026; relative time with قبل; brand names in Latin.
-- [ ] Every count uses the right plural form for its number, and its adjectives agree.
-- [ ] No dialect outside marketing and onboarding.
-- [ ] Apology only for our own faults; rating scales labelled at both ends; SMS within 70 characters.
+Keep the app's own words. Its تنزيل stays تنزيل; swapping a correct term for one you prefer is not a fix. Save the result as `arabic-terms.md` in the project, outside any folder the app loads, so the next session starts from it:
+
+```markdown
+| English | Use | Avoid | Note |
+| --- | --- | --- | --- |
+| Tag | وسم | علامة | |
+| Agent (the AI) | وكيل | | |
+| Agent (a person) | عضو الفريق | | "Invite agents", "3 agents online" |
+```
+
+Ask the person only what the app can't tell you, in one message, each question with your suggestion. If they can't answer now, go on with your suggestion and mark the row "to confirm".
+
+**4. Read every pair.** `python3 scripts/compare.py pairs <english> <arabic> --start 1` prints them 150 at a time and says where to go next. Read them all yourself, to the end; no sampling. Strings marked (no English) are read too: their key says what they are for. For each pair ask:
+
+- Is anything lost, added or changed? Read the English to its last word: what goes missing is often the end of the sentence.
+- Is each term the one in the list, for the meaning it has here?
+- Is it the same action, by the same person, with the same cause? If it tells the reader what to do next, would that work? "This email is taken, try again" would not.
+- Is it correct Arabic: spelling, hamza, gender, agreement, the case after a number?
+- Does it read one way without vowel marks?
+- Would a person in this market stop at it and read it again?
+
+Note each mistake as you meet it. Fix mistakes, not taste. It is a mistake when a reader is misled, loses information, meets two names for one thing, sees broken grammar, or meets a word-for-word phrase that says nothing in Arabic. If the reader would get the same thing from both versions, leave it. [references/review.md](references/review.md) shows each kind of mistake with its fix, and what looks like a mistake but isn't. Read it before you start reading pairs.
+
+**5. Fix, then check the fixes.** Change values only, in place, and leave the rest of the file as it was. Fix a mistake in every string that has it. Then read each fix against the English with the same questions, because cleanup breaks strings too, and run:
+
+```bash
+python3 scripts/compare.py check <english> <arabic> --terms arabic-terms.md
+python3 scripts/check_copy.py --terms arabic-terms.md <arabic>
+```
+
+**6. Report** in the format in references/review.md: what you found by kind, worst first, each with the English, the old and the new Arabic and the reason; terms to confirm; what you left alone.
+
+## Write
+
+1. **Find the style**, in this order: the project's `arabic-terms.md` or style sheet; the terms and forms its Arabic already uses (run `compare.py terms`); and only for a product with no Arabic yet, [references/house-style.md](references/house-style.md) with [references/glossary.md](references/glossary.md), with [its Gulf terms](references/profiles/gulf.md) when the readers are in Saudi Arabia or the Gulf. Say which one you used.
+2. **Decide what the string is** (button, label, error, empty state…) and write it the way that style writes that type. Say what the English means, not its words in order.
+3. **Look up every product term.** A new term goes into `arabic-terms.md`.
+4. With the house style, read [references/examples.md](references/examples.md) before a full screen or many strings. Read [references/feedback-and-messages.md](references/feedback-and-messages.md) for ratings, surveys, support replies, SMS, push and email, and [references/flows.md](references/flows.md) for undo, onboarding, paywalls, subscriptions and screen-reader labels.
+5. **Read your Arabic next to the English** with the questions in Review step 4, then run `python3 scripts/check_copy.py <files>`, with `--terms arabic-terms.md` or `--style house` (or `gulf`, `maghreb`, `egypt`).

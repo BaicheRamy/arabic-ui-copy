@@ -1,6 +1,6 @@
-# Glossary
+# Glossary of the house style
 
-One term per concept. Use the term in **Use**. Terms in **Avoid** are what other products or machine translation produce; `scripts/check_copy.py` reads the Avoid column of this table and flags them, so keep each avoided term separated by ` / `.
+For a product with no Arabic terms of its own. One term per concept. Use the term in **Use**. Terms in **Avoid** are what other products or machine translation produce; `scripts/check_copy.py` reads the Avoid column of this table and flags them with `--style house`, so keep each avoided term separated by ` / `.
 
 | Concept | Use | Avoid | Note |
 | --- | --- | --- | --- |
