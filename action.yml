@@ -1,0 +1,47 @@
+name: Arabic UI copy check
+description: Checks an app's Arabic strings next to the English in every pull request. No AI, no API key.
+author: Ramy
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  english:
+    description: The English file or folder (JSON, .arb, Android strings.xml, iOS .strings)
+    required: true
+  arabic:
+    description: The Arabic file or folder
+    required: true
+  terms:
+    description: The project's term list, such as arabic-terms.md
+    default: ""
+  all:
+    description: Set to true to check every string, not only the ones the pull request changed
+    default: "false"
+  fail:
+    description: Set to false to report without failing the job
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SCRIPTS: ${{ github.action_path }}/skills/arabic-ui-copy/scripts
+        ENGLISH: ${{ inputs.english }}
+        ARABIC: ${{ inputs.arabic }}
+        TERMS: ${{ inputs.terms }}
+        ALL: ${{ inputs.all }}
+        FAIL: ${{ inputs.fail }}
+        BASE: ${{ github.base_ref }}
+      run: |
+        options=()
+        if [ -n "$BASE" ] && [ "$ALL" != "true" ]; then
+          git fetch --quiet --depth=1 origin "$BASE"
+          options+=(--since "$(git rev-parse FETCH_HEAD)")
+        fi
+        terms=()
+        if [ -n "$TERMS" ]; then terms+=(--terms "$TERMS"); fi
+        code=0
+        checked=$(python3 "$SCRIPTS/compare.py" check "$ENGLISH" "$ARABIC" "${options[@]}" "${terms[@]}" 2>&1) || code=$?
+        suspects=$(python3 "$SCRIPTS/compare.py" suspects "$ENGLISH" "$ARABIC" "${options[@]}" 2>&1) || true
+        { echo "# Arabic: to fix"; echo; echo "$checked"; echo; echo "# Arabic: look again"; echo; echo "$suspects"; } | tee -a "$GITHUB_STEP_SUMMARY"
+        if [ "$FAIL" = "true" ]; then exit "$code"; fi

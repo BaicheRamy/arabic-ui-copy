@@ -16,3 +16,12 @@ jobs:
         run: cd evidence/arabic-ui-copy/evals && python3 score.py
       - name: Public-app totals still add up from the files
         run: python3 evidence/arabic-ui-copy/public-apps/score.py
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The pull-request check runs
+        uses: ./
+        with:
+          english: tests/arabic-ui-copy/app/en.json
+          arabic: tests/arabic-ui-copy/app/ar.json

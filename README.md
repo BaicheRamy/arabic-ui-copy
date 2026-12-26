@@ -35,27 +35,46 @@ Your app's own words win. If you say كلمة المرور, it stays كلمة ا
 
 Works with JSON, .arb, Android `strings.xml` and iOS `.strings`. The scripts need Python 3 and nothing else.
 
+## A check for every pull request, with no AI
+
+The scripts also run on their own, so new mistakes stop before they ship:
+
+```yaml
+- uses: actions/checkout@v4
+- uses: BaicheRamy/arabic-ui-copy@v2.1.0
+  with:
+    english: locales/en.json
+    arabic: locales/ar.json
+```
+
+It looks only at the strings the pull request changed, so old mistakes don't block anyone. A lost placeholder or a missing translation fails the check. A likely mistake is listed to look at again: your usual word for "session" is missing, "not" or "only" is gone, or a word is one letter away from one you use often. Add `fail: false` to report without failing.
+
+A script can't judge meaning. On an app it wasn't built on, it found 25 of 80 hidden mistakes, and about 8 in 10 of the strings it flagged in the app's own text were also corrected by the strongest models. The rest needs a reader, which is what the skill is for.
+
 ## Does it help?
 
-I tested it on three public apps, with the prompt a normal user would type: "Check the Arabic in this app and fix what's wrong." Half the runs had the skill, half didn't. A separate model then compared the two results string by string, without knowing which was which.
+I hid 170 mistakes in 2,683 real strings from two public apps, then gave each model the prompt a normal user would type: "Check the Arabic in this app and fix what's wrong." This is how many it fixed properly:
 
-| App | Model | With the skill is better | Without is better | No difference |
-| --- | --- | --- | --- | --- |
-| Online store admin, 3,183 strings | Claude Sonnet | **144** | 14 | 132 |
-| Content system admin, 589 strings | Claude Haiku | **66** | 4 | 38 |
-| Content system admin, 589 strings | Claude Sonnet | 20 | 20 | 83 |
-| Sign-in widget, 630 strings | Claude Sonnet | 12 | **27** | 153 |
+| Model | Without the skill | With the skill |
+| --- | --- | --- |
+| Claude Haiku | 25% | **79%** |
+| Claude Sonnet | 76% | **96%** |
+| Claude Opus | 98% | 98% |
 
-So it helps most in a full-size app, or with a smaller model. On a small file, a strong model asked directly does as well or better, and what you get from the skill is the term list and the report.
+So it helps most with a smaller, cheaper model. With the strongest one, what you get is fewer needless edits (517 strings changed instead of 824 in one app), the term list and the report. It doesn't make models better at writing new strings: they already copy your app's words.
 
-The limits: one run each, and the judge was a model, not a native reader. [Every string, both results and the reasons](evidence/arabic-ui-copy/public-apps) are in the repository.
+An earlier test on three other apps, without hidden mistakes, agrees: a clear win in a store admin of 3,183 strings and with Haiku, but not with Sonnet on small files, where it was level on one and worse on another.
+
+The limits: the judge was a model, not a native reader, and only Claude models have been tested so far. [How both tests were done](evidence/arabic-ui-copy) is in the repository, with every string of the earlier one.
 
 ## What's in the repository
 
 | Folder | What's there |
 | --- | --- |
 | [skills/arabic-ui-copy](skills/arabic-ui-copy) | The skill |
-| [evidence/arabic-ui-copy/public-apps](evidence/arabic-ui-copy/public-apps) | The test on public apps: files, every finding, grades and what the test doesn't show |
+| [action.yml](action.yml) | The check for pull requests |
+| [evidence/arabic-ui-copy/stress-test](evidence/arabic-ui-copy/stress-test) | The test with hidden mistakes: results by model and by kind of mistake |
+| [evidence/arabic-ui-copy/public-apps](evidence/arabic-ui-copy/public-apps) | The earlier test on public apps: files, every finding, grades and what the test doesn't show |
 | [evidence/arabic-ui-copy/strings.csv](evidence/arabic-ui-copy/strings.csv) | 438 live Arabic strings from Apple, Google, Microsoft, Gulf government services and others, with source and date. The house style comes from them |
 | [evidence/arabic-ui-copy/evals](evidence/arabic-ui-copy/evals) | 38 writing cases on five models, with and without version 1.0 |
 | [tests/arabic-ui-copy](tests/arabic-ui-copy) | Tests for the two scripts, run on every push |

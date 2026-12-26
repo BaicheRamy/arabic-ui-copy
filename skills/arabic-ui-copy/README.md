@@ -37,14 +37,16 @@ They need Python 3 and nothing else, and take two files or two folders (JSON, .a
 ```bash
 python3 scripts/compare.py check locales/en.json locales/ar.json   # missing, untranslated, placeholders, plurals, same English two ways
 python3 scripts/compare.py terms locales/en.json locales/ar.json   # how each repeated word is translated
+python3 scripts/compare.py suspects locales/en.json locales/ar.json   # likely mistakes to look at again
 python3 scripts/compare.py pairs locales/en.json locales/ar.json   # everything side by side, to read
+python3 scripts/compare.py check locales/en.json locales/ar.json --since main   # only the strings this branch changed
 
 python3 scripts/check_copy.py locales/ar.json                      # only what is wrong in any style
 python3 scripts/check_copy.py --terms arabic-terms.md locales/     # your own term list
 python3 scripts/check_copy.py --style house locales/ar.json        # the full house style (or gulf, egypt, maghreb)
 ```
 
-Both exit with 1 when they find something, so they work in CI. They can't judge meaning: that needs a reader, which is what the skill is for.
+`check` and `check_copy.py` exit with 1 when they find something, so they work in CI; `suspects` never fails. For GitHub there is a ready action: `uses: BaicheRamy/arabic-ui-copy@v2.1.0`. The scripts can't judge meaning: that needs a reader, which is what the skill is for.
 
 ## Scope
 

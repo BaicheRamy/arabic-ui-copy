@@ -3,7 +3,7 @@ name: arabic-ui-copy
 description: Review, fix, write or translate the Arabic in an app's interface. Reads the Arabic next to its English to find lost or changed meaning, one term translated two ways, wrong plural forms and broken placeholders, and keeps one term list for the project. Use when asked to check, review, audit, clean up or improve Arabic translations or locale files (ar.json, values-ar, ar.lproj), and whenever a button, label, error, empty state, dialog, notification or any other UI string is in Arabic or must be, for any product with lang="ar", dir="rtl" or an Arabic version of an English app.
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: BaicheRamy
 ---
 
@@ -37,10 +37,10 @@ Copy this list and tick it off:
 
 ```
 - [ ] 1. Files, product, readers, existing style
-- [ ] 2. Check and terms scripts
+- [ ] 2. Check, terms and suspects scripts
 - [ ] 3. Term list saved
 - [ ] 4. Every pair read
-- [ ] 5. Fixes applied and re-read (only if fixing was asked)
+- [ ] 5. Fixes applied and re-read, every suspect settled (only if fixing was asked)
 - [ ] 6. Report
 ```
 
@@ -51,17 +51,18 @@ Copy this list and tick it off:
 ```bash
 python3 scripts/compare.py check  <english> <arabic>   # missing, untranslated, placeholders, plurals, same English written two ways, no English
 python3 scripts/compare.py terms  <english> <arabic>   # how each repeated word is translated, with counts
+python3 scripts/compare.py suspects --all <english> <arabic>   # look again: the usual term is missing, "not", "only" or "or" lost, a likely typo
 python3 scripts/check_copy.py     <arabic>             # punctuation, hamza, number agreement
 ```
 
-The scripts can't judge meaning: most mistakes are found by reading.
+What `check` prints is nearly always wrong. What `suspects` prints is usually wrong, not always: read each one, and keep the list for step 5. The scripts can't judge meaning, so most mistakes are still found by reading.
 
 **3. Settle the terms before you read.** From the terms output, take each product noun and action that repeats:
 
 - One meaning with two Arabic terms (وسم 18 · علامة 4): the one the app uses more wins, unless it is wrong.
 - One English word for two things: look at the keys, decide which strings mean which, and give each its own row.
 
-Keep the app's own words. Its تنزيل stays تنزيل; swapping a correct term for one you prefer is not a fix. Save the result as `arabic-terms.md` in the project, outside any folder the app loads, so the next session starts from it:
+Keep the app's own words. Its تنزيل stays تنزيل; swapping a correct term for one you prefer is not a fix. If you think a term used everywhere is wrong, say so in the report and leave it: changing it in every string is the owner's decision. Save the result as `arabic-terms.md` in the project, outside any folder the app loads, so the next session starts from it:
 
 ```markdown
 | English | Use | Avoid | Note |
@@ -73,7 +74,7 @@ Keep the app's own words. Its تنزيل stays تنزيل; swapping a correct te
 
 Ask the person only what the app can't tell you, in one message, each question with your suggestion. If they can't answer now, go on with your suggestion and mark the row "to confirm".
 
-**4. Read every pair.** `python3 scripts/compare.py pairs <english> <arabic> --start 1` prints them 150 at a time and says where to go next. Read them all yourself, to the end; no sampling. Strings marked (no English) are read too: their key says what they are for. For each pair ask:
+**4. Read every pair.** `python3 scripts/compare.py pairs <english> <arabic> --start 1` prints them 150 at a time and says where to go next. Read them all yourself, to the end; no sampling. Write the fixes for each page before you open the next one: a mistake seen on page 2 is forgotten by page 9. Strings marked (no English) are read too: their key says what they are for. For each pair ask:
 
 - Is anything lost, added or changed? Read the English to its last word: what goes missing is often the end of the sentence.
 - Is each term the one in the list, for the meaning it has here?
@@ -89,7 +90,10 @@ Note each mistake as you meet it. Fix mistakes, not taste. It is a mistake when 
 ```bash
 python3 scripts/compare.py check <english> <arabic> --terms arabic-terms.md
 python3 scripts/check_copy.py --terms arabic-terms.md <arabic>
+python3 scripts/compare.py suspects --all <english> <arabic>
 ```
+
+Settle every suspect that is left: read the whole pair, then fix it, or know why it is right.
 
 **6. Report** in the format in references/review.md: what you found by kind, worst first, each with the English, the old and the new Arabic and the reason; terms to confirm; what you left alone.
 
