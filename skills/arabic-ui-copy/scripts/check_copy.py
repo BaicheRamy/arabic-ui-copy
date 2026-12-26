@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Flag Arabic UI copy that breaks the arabic-ui-copy house rules.
+"""Flag Arabic UI copy that is wrong in any style, and, if asked, what breaks a chosen style.
 
-Usage: python3 check_copy.py [--universal] [--sms] [--profile NAME] [--keep TERMS] <file or folder> [...]
-  --universal  only rules that hold for any Arabic UI style (no glossary, no house choices)
-  --profile    a regional profile from ../references/profiles/ (gulf, egypt, maghreb): its rows
-               replace the glossary rows with the same concept, and its "Rules off" are skipped
-  --keep       terms the project's own glossary chose, comma-separated (--keep "كلمة المرور,تنزيل");
-               the glossary does not flag them. Repeat it or list several
+Usage: python3 check_copy.py [--terms FILE] [--style NAME] [--keep TERMS] [--sms] <file or folder> [...]
+  (no option)  only rules that hold in any Arabic interface: punctuation, hamza, plurals, placeholders
+  --terms      the project's term list (a table: English | Use | Avoid | Note); flags its Avoid column
+  --style      also check a full style: house (../references/house-style.md and glossary.md), or a
+               regional version of it from ../references/profiles/ (gulf, egypt, maghreb), whose rows
+               replace the glossary rows with the same concept and whose "Rules off" are skipped
+  --keep       with --style: terms this project uses anyway, comma-separated (--keep "كلمة المرور,تنزيل").
+               The Use column of --terms is kept without asking
   --sms        also flag every Arabic string over 70 characters (one Arabic SMS). Pass only
                SMS template files: in any other file every long line is reported. Without it,
                only JSON keys containing "sms" are length-checked
 Scans text files (json, js, ts, tsx, jsx, html, md, po, yaml, strings, arb, xml, csv, txt).
-Avoided terms come from ../references/glossary.md, so the glossary stays the single source.
-Exit code 1 when anything is reported. Every finding is a suggestion: read it in context.
+Exit code 1 when anything is reported. Every finding is a suggestion: read it in context, with its
+English. To compare the Arabic with the English, use compare.py.
 """
 import os
 import re
@@ -56,7 +58,7 @@ def table_rows(path):
     with open(path, encoding="utf-8") as f:
         for line in f:
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if not line.startswith("|") or len(cells) < 3 or cells[0] in ("Concept", "---") or set(cells[0]) <= {"-"}:
+            if not line.startswith("|") or len(cells) < 3 or cells[0] in ("Concept", "English", "---") or set(cells[0]) <= {"-"}:
                 continue
             rows[cells[0]] = (cells[1], cells[2])
     return rows
@@ -78,12 +80,17 @@ def load_profile(name):
 
 
 def load_glossary(profile=None):
-    """Return (avoided term, what to use) pairs, and the Use phrases that contain an avoided term."""
-    uses_for, use_phrases = {}, set()
+    """The glossary, with a regional profile's rows over it, as avoid_list returns it."""
     rows = table_rows(GLOSSARY)
     if profile:
         rows.update(load_profile(profile)[0])
-    for use, avoid in rows.values():
+    return avoid_list(rows.values())
+
+
+def avoid_list(rows):
+    """Return (avoided term, what to use) pairs, and the Use phrases that contain an avoided term."""
+    uses_for, use_phrases = {}, set()
+    for use, avoid in rows:
         use_phrases.update(re.findall("[" + LETTER + "]+(?: [" + LETTER + "]+)*", strip_marks(use)))
         for bad in (strip_marks(t.strip()) for t in avoid.split(" / ")):
             if bad and bad != "—" and use not in uses_for.setdefault(bad, []):
@@ -95,14 +102,18 @@ def load_glossary(profile=None):
 
 
 # Words that start with a connecting alif (hamzat wasl) and must not carry a hamza.
-HAMZA_SLIPS = ["إتصل", "إتصال", "إكتشف", "إنضم", "إختر", "إختيار", "إبحث", "إستمرار",
-               "إستخدام", "إستعادة", "إسترداد", "إسم", "إضغط", "إنتظار", "إرتفاع", "إنتهى", "إنتهت"]
+HAMZA_SLIPS = ["إتصل", "إتصال", "أتصال", "إكتشف", "إنضم", "إختر", "إبحث", "إسم", "الأسم", "إضغط", "إنتهى", "إنتهت"]
+# The same slip by pattern: استفعال and its verb (إستخدام), افتعال (إختيار, أشتراك), انفعال (إنضمام). Loanwords
+# spelled with a hamza (إستراتيجية, إستونيا, إنستغرام, أستراليا) are left out.
+HAMZA_PATTERN = re.compile("(?<![ء-ي])" + PREFIX + "(" + "|".join((
+    "إست(?!راتيج|رليني|وني|اد(?![ء-ي]))[ء-ي]{2,}", "أست[ء-ي]{2}ا[ء-ي]+",
+    "[إأ](?!ست)[ء-ي]ت[ء-ي]ا[ء-ي]+", "إن(?!ست)[^\\Wاويةى]{2}ا[ء-ي]+")) + ")")
 # Common letter swaps: (typo, fix).
 TYPOS = [("انظم", "انضم")]
 
-# Rules that are errors in any Arabic UI style; the rest are this skill's house choices.
+# Rules that are errors in any Arabic UI style; the rest belong to the house style.
 UNIVERSAL = {"Latin question mark after Arabic: use ؟", "Latin comma between Arabic words: use ،",
-             "Latin semicolon between Arabic words: use ؛", "Calqued possessive: drop الخاص بك / الخاصة بك",
+             "Latin semicolon between Arabic words: use ؛",
              "Bracketed plural ending: use the six plural forms",
              "Digit 1 or 2 before a noun: write the singular + واحد, or the dual, with no digit",
              "Numbers 3-10 take the plural: 5 ملفات, not 5 ملفًا",
@@ -113,7 +124,8 @@ UNIVERSAL = {"Latin question mark after Arabic: use ؟", "Latin comma between Ar
              "Placeholder written in Arabic: keep it exactly as in the source ({name})",
              "Hebrew or CJK characters in Arabic text",
              "Latin letters glued to Arabic: add a space (باستخدام Apple Pay)",
-             "Numbers 11-99 take a singular with tanween: 11 متابعًا, not 11 متابع", "Space before ؟ ، ؛: remove it"}
+             "Numbers 11-99 take a singular with tanween: 11 متابعًا, not 11 متابع", "Space before ؟ ، ؛: remove it",
+             "جاري: write جارٍ (جارٍ الحفظ…)"}
 
 # Nouns after which a digit is a label (الخطوة 1, الإصدار 2), not a count.
 LABEL_NOUNS = ["رقم", "الخطوة", "الصفحة", "الإصدار", "المستوى", "المرحلة", "الجزء", "الفصل", "الدرس", "البند"]
@@ -256,8 +268,8 @@ def check_text(path, text, terms, allowed=(), universal=False, sms=False, rules_
     if universal:
         rules = [r for r in rules if r[0] in UNIVERSAL]
     rules = [r for r in rules if not any(r[0].startswith(off) for off in rules_off)]
-    words = [(bad, f"Glossary: use {use} instead of {bad}") for bad, use in terms]
-    words += [(w, f"Hamza on a connecting alif: {w} -> {w.replace('إ', 'ا', 1)}") for w in HAMZA_SLIPS]
+    words = [(bad, f"Term: use {use} instead of {bad}") for bad, use in terms]
+    words += [(w, f"Hamza on a connecting alif: {w} -> {re.sub('[إأ]', 'ا', w, count=1)}") for w in HAMZA_SLIPS]
     words += [(w, f"Likely typo: {w} -> {fix}") for w, fix in TYPOS]
     words = [(word_re(w), msg) for w, msg in sorted(words, key=lambda e: -len(e[0]))]
     allowed_res = [word_re(p) for p in sorted(allowed, key=len, reverse=True)]
@@ -269,6 +281,9 @@ def check_text(path, text, terms, allowed=(), universal=False, sms=False, rules_
         for rx in allowed_res:
             masked = rx.sub(lambda m: " " * len(m.group()), masked)
         msgs = word_hits(masked, words)
+        for w in HAMZA_PATTERN.findall(plain):
+            fixed = "ا" + w[1:]
+            msgs.append(f"Hamza on a connecting alif: {w} -> {fixed}")
         msgs += [msg for msg, rx, on_plain in rules if rx.search(plain if on_plain else line)]
         msgs += [f"SMS over {SMS_LIMIT} characters ({len(v)}): Arabic SMS splits into 67-character parts"
                  for v in sms_strings(line, sms) if len(v) > SMS_LIMIT]
@@ -303,28 +318,41 @@ def files(args):
             yield a
 
 
+def take(argv, name):
+    """Remove an option with a value from argv; return (value or None, the other arguments)."""
+    for i, a in enumerate(argv):
+        if a == name or a.startswith(name + "="):
+            value = a.split("=", 1)[1] if "=" in a else (argv[i + 1] if i + 1 < len(argv) else "")
+            return value, argv[:i] + argv[i + (1 if "=" in a else 2):]
+    return None, argv
+
+
 def main(argv):
     if not argv:
         print(__doc__.strip())
         return 2
-    universal = "--universal" in argv
-    sms = "--sms" in argv
-    profile = None
-    for i, a in enumerate(argv):
-        if a.startswith("--profile"):
-            profile = a.split("=", 1)[1] if "=" in a else (argv[i + 1] if i + 1 < len(argv) else "")
-            argv = argv[:i] + argv[i + (1 if "=" in a else 2):]
-            break
+    style, argv = take(argv, "--style")
+    if style is None:  # the 1.x name of the option
+        style, argv = take(argv, "--profile")
+    own, argv = take(argv, "--terms")
     keep, argv = take_keep(argv)
-    argv = [a for a in argv if a not in ("--universal", "--sms")]
+    sms = "--sms" in argv
+    argv = [a for a in argv if a not in ("--universal", "--sms")]  # --universal was 1.x; it is the default now
+    profile = None if style in (None, "house") else style
     rules_off = load_profile(profile)[1] if profile else []
-    terms, allowed = ([], []) if universal else load_glossary(profile)
+    terms, allowed = load_glossary(profile) if style else ([], [])
+    if own:
+        if not os.path.exists(own):
+            sys.exit(f"Can't open {own}")
+        own_terms, own_allowed = avoid_list(table_rows(own).values())
+        keep |= {t.strip() for use, _ in table_rows(own).values() for t in re.split(r" / | · ", strip_marks(use))}
+        terms, allowed = [t for t in terms if t[0] not in keep] + own_terms, allowed + own_allowed
     terms = [(bad, use) for bad, use in terms if bad not in keep]
     results = []
     for path in files(argv):
         try:
             with open(path, encoding="utf-8") as f:
-                results += check_text(path, f.read(), terms, allowed, universal, sms, rules_off)
+                results += check_text(path, f.read(), terms, allowed, not style, sms, rules_off)
         except (UnicodeDecodeError, OSError) as e:
             print(f"{path}: skipped ({e.__class__.__name__})", file=sys.stderr)
     for path, n, msg in results:

@@ -1,6 +1,6 @@
 # Feedback prompts, support replies and messages outside the app
 
-Read this when you write rating or survey prompts, support or assistant replies, milestone messages, or text sent by SMS, push or email. Everything in SKILL.md still applies.
+Read this when you write rating or survey prompts, support or assistant replies, milestone messages, or text sent by SMS, push or email. The examples are in the house style: in a project with its own terms, use its words.
 
 ## Rating and feedback prompts
 
@@ -19,7 +19,7 @@ Read this when you write rating or survey prompts, support or assistant replies,
 - One question per prompt, and the question the source asks: "rate" stays كيف تقيّم, "satisfied" is ما مدى رضاك. Name what is rated only when the source or the screen names it.
 - Ask "how much" questions with ما مدى. Never كم من المحتمل or كم كان من السهل: they copy "how likely" and "how easy was it".
 - Label both ends of every scale in words; a number alone doesn't say which end is good. Mirror the scale with the layout so each label stays beside its number.
-- Scale labels use the short masculine form (راضٍ), because a neutral form would be much longer (the gender rule in SKILL.md).
+- Scale labels use the short masculine form (راضٍ), because a neutral form would be much longer (the gender rule in house-style.md).
 - Where the scale isn't visible (SMS, voice), the message states it: ما مدى رضاك عن طلبك اليوم؟ أرسل رقمًا من 1 إلى 5.
 
 ## Support and assistant replies
@@ -28,7 +28,7 @@ Read this when you write rating or survey prompts, support or assistant replies,
 - No promise without a what or a when. سنعمل على حل مشكلتك في أقرب وقت ممكن says nothing; استلمنا طلبك وسنردّ عليك خلال 24 ساعة. says something, when the source gives the 24 hours.
 - That rule is for copy you write. When you translate, a vague source time stays vague (soon: قريبًا) and a missing one stays missing; never invent a number.
 - Reply is سنردّ عليك, not سنعود إليك (a copy of "get back to you"). Thanks for contacting us is شكرًا لتواصلك!
-- Apologise only for our own faults (SKILL.md). نعتذر is for a delay, outage or charge error that cost the user time or money, and the fix or next step follows in the same message.
+- Apologise only for our own faults. نعتذر is for a delay, outage or charge error that cost the user time or money, and the fix or next step follows in the same message.
 - The chatbot or assistant is المساعد. Its first message says it's automated (مرحبًا، أنا المساعد الآلي في {app}.), so no one mistakes it for a person; after that, المساعد alone is enough.
 - Support chat is المحادثة; live chat is المحادثة المباشرة.
 

@@ -1,0 +1,138 @@
+key,english,original,without_skill,with_skill,better,mistake_without,mistake_with,reason
+authentication.beginCreateFirstUser,"To begin, create your first user.","للبدء, قم بإنشاء المستخدم الأوّل.","للبدء, قم بإنشاء المستخدم الأوّل.",للبدء، قم بإنشاء المستخدم الأوّل.,with,0,0,[with] replaces the Latin comma with the Arabic one
+authentication.emailSent,Email Sent,تمّ ارسال البريد الإلكتروني,تم إرسال البريد الإلكتروني,تم إرسال البريد الإلكتروني,same text,,,
+authentication.forgotPasswordEmailInstructions,Please enter your email below. You will receive an email message with instructions on how to reset your password.,يرجى إدخال البريد الالكتروني أدناه. ستتلقّى رسالة بريد إلكتروني تحتوي على إرشادات حول كيفيّة إعادة تعيين كلمة المرور الخاصّة بك.,يرجى إدخال البريد الالكتروني أدناه. ستتلقّى رسالة بريد إلكتروني تحتوي على إرشادات حول كيفيّة إعادة تعيين كلمة المرور الخاصّة بك.,يرجى إدخال البريد الإلكتروني أدناه. ستتلقّى رسالة بريد إلكتروني تحتوي على إرشادات حول كيفيّة إعادة تعيين كلمة المرور الخاصّة بك.,with,1,0,[without] keeps the misspelling الالكتروني without hamza
+authentication.generatingNewAPIKeyWillInvalidate,Generating a new API key will <1>invalidate</1> the previous key. Are you sure you wish to continue?,سيؤدّي إنشاء مفتاح API جديد إلى <1> إبطال </ 1> المفتاح السّابق. هل أنت متأكّد أنّك تريد المتابعة؟,سيؤدّي إنشاء مفتاح API جديد إلى <1>إبطال</1> المفتاح السّابق. هل أنت متأكّد أنّك تريد المتابعة؟,سيؤدّي إنشاء مفتاح API جديد إلى <1>إبطال</1> المفتاح السّابق. هل أنت متأكّد أنّك تريد المتابعة؟,same text,,,
+authentication.loggedIn,"To log in with another user, you should <0>log out</0> first.",لتسجيل الدّخول مع مستخدم آخر ، يجب عليك <0> تسجيل الخروج </0> أوّلاً.,لتسجيل الدّخول مع مستخدم آخر ، يجب عليك <0>تسجيل الخروج</0> أوّلاً.,لتسجيل الدّخول مع مستخدم آخر، يجب عليك <0> تسجيل الخروج </0> أوّلاً.,with,0,0,[with] fixes the visible stray space before the comma
+authentication.loggedInChangePassword,"To change your password, go to your <0>account</0> and edit your password there.",لتغيير كلمة المرور الخاصّة بك ، انتقل إلى <0>حسابك</0> وقم بتعديل كلمة المرور هناك.,لتغيير كلمة المرور الخاصّة بك ، انتقل إلى <0>حسابك</0> وقم بتعديل كلمة المرور هناك.,لتغيير كلمة المرور الخاصّة بك، انتقل إلى <0>حسابك</0> وقم بتعديل كلمة المرور هناك.,with,0,0,[with] removes the stray space before the comma
+authentication.loginWithAnotherUser,"To log in with another user, you should <0>log out</0> first.",لتسجيل الدخول مع مستخدم آخر ، يجب عليك <0> تسجيل الخروج </0> أوّلاً.,لتسجيل الدخول مع مستخدم آخر ، يجب عليك <0>تسجيل الخروج</0> أوّلاً.,لتسجيل الدخول مع مستخدم آخر، يجب عليك <0> تسجيل الخروج </0> أوّلاً.,with,0,0,[with] fixes the visible stray space before the comma
+authentication.newAccountCreated,"A new account has just been created for you to access <a href=""{{serverURL}}"">{{serverURL}}</a> Please click on the following link or paste the URL below into your browser to verify your email: <a href=""{{verificationURL}}"">{{verificationURL}}</a><br> After verifying your email, you will be able to log in successfully.","تمّ إنشاء حساب جديد لتتمكّن من الوصول إلى <a href=""{{serverURL}}""> {{serverURL}} </a> الرّجاء النّقر فوق الرّابط التّالي أو لصق عنوان URL أدناه في متصفّحّك لتأكيد بريدك الإلكتروني : <a href=""{{verificationURL}}""> {{verificationURL}} </a> <br> بعد التّحقّق من بريدك الإلكتروني ، ستتمكّن من تسجيل الدّخول بنجاح.","تمّ إنشاء حساب جديد لتتمكّن من الوصول إلى <a href=""{{serverURL}}""> {{serverURL}} </a> الرّجاء النّقر فوق الرّابط التّالي أو لصق عنوان URL أدناه في متصفّحّك لتأكيد بريدك الإلكتروني : <a href=""{{verificationURL}}""> {{verificationURL}} </a> <br> بعد التّحقّق من بريدك الإلكتروني ، ستتمكّن من تسجيل الدّخول بنجاح.","تمّ إنشاء حساب جديد لتتمكّن من الوصول إلى <a href=""{{serverURL}}""> {{serverURL}} </a> الرّجاء النّقر فوق الرّابط التّالي أو لصق عنوان URL أدناه في متصفّحك لتأكيد بريدك الإلكتروني : <a href=""{{verificationURL}}""> {{verificationURL}} </a> <br> بعد التّحقّق من بريدك الإلكتروني، ستتمكّن من تسجيل الدّخول بنجاح.",with,1,0,[without] keeps the misspelled متصفّحّك
+authentication.successfullyRegisteredFirstUser,Successfully registered first user.,تم تسجيل العضو الأول بنجاح.,تم تسجيل العضو الأول بنجاح.,تم تسجيل المستخدم الأول بنجاح.,with,0,0,English says user; [without]'s العضو means member
+authentication.unableToVerify,Unable to Verify,غير قادر على التحقق من,غير قادر على التحقق من,تعذّر التحقق,with,1,0,[without] ends on a dangling preposition من
+authentication.verifyYourEmail,Verify your email,قم بتأكيد بريدك الألكتروني,قم بتأكيد بريدك الألكتروني,قم بتأكيد بريدك الإلكتروني,with,1,0,[without] keeps the misspelling الألكتروني
+authentication.youAreReceivingResetPassword,"You are receiving this because you (or someone else) have requested the reset of the password for your account. Please click on the following link, or paste this into your browser to complete the process:",أنت تتلقّى هذا البريد الالكتروني لأنّك (أو لأنّ شخص آخر) طلبت إعادة تعيين كلمة المرور لحسابك. الرّجاء النّقر فوق الرّابط التّالي ، أو لصق هذا الرّابط في متصفّحك لإكمال العمليّة:,أنت تتلقّى هذا البريد الالكتروني لأنّك (أو لأنّ شخص آخر) طلبت إعادة تعيين كلمة المرور لحسابك. الرّجاء النّقر فوق الرّابط التّالي ، أو لصق هذا الرّابط في متصفّحك لإكمال العمليّة:,أنت تتلقّى هذا البريد الإلكتروني لأنّك (أو لأنّ شخص آخر) طلبت إعادة تعيين كلمة المرور لحسابك. الرّجاء النّقر فوق الرّابط التّالي، أو لصق هذا الرّابط في متصفّحك لإكمال العمليّة:,with,1,1,Both keep لأنّ شخص (needs شخصًا); [with] fixes الإلكتروني
+authentication.youDidNotRequestPassword,"If you did not request this, please ignore this email and your password will remain unchanged.",إن لم تطلب هذا ، يرجى تجاهل هذا البريد الإلكتروني وستبقى كلمة مرورك ذاتها بدون تغيير.,إن لم تطلب هذا ، يرجى تجاهل هذا البريد الإلكتروني وستبقى كلمة مرورك ذاتها بدون تغيير.,إن لم تطلب هذا، يرجى تجاهل هذا البريد الإلكتروني وستبقى كلمة مرورك ذاتها بدون تغيير.,with,0,0,[with] removes the stray space before the comma
+dashboard.addButton,Add +,اضف +,أضف +,أضف +,same text,,,
+dashboard.addWidget,Add Widget,أضف الواجهة البيانية,أضف أداة,أضف أداة,same text,,,
+dashboard.deleteWidget,Delete widget {{id}},حذف الودجت {{id}},حذف الأداة {{id}},حذف الأداة {{id}},same text,,,
+dashboard.discardTitle,Discard changes?,هل تريد التخلص من التغييرات؟,هل تريد التخلص من التغييرات؟,هل تريد تجاهل التغييرات؟,with,0,0,تجاهل is the usual term for discarding changes
+dashboard.editingDashboard,Editing Dashboard,لوحة تحرير,تحرير لوحة التحكم,جارٍ تحرير لوحة التحكم,tie,0,0,
+error.documentNotFound,"The document with ID {{id}} could not be found. It may have been deleted or never existed, or you may not have access to it.",لم يتم العثور على المستند بالمعرف {{id}}. قد يكون قد تم حذفه أو لم يكن موجودًا أصلاً ، أو قد لا يكون لديك الوصول إليه.,لم يتم العثور على المستند بالمعرف {{id}}. قد يكون قد تم حذفه أو لم يكن موجودًا أصلاً ، أو قد لا يكون لديك الوصول إليه.,لم يتم العثور على المستند بالمعرف {{id}}. قد يكون قد تم حذفه أو لم يكن موجودًا أصلاً، أو قد لا يكون لديك الوصول إليه.,with,0,0,[with] removes the stray space before the comma
+error.noFilesUploaded,No files were uploaded.,لم يتمّ رفع أيّة ملفّات.,لم يتمّ رفع أيّة ملفّات.,لم يتمّ رفع أيّة ملفات.,tie,0,0,
+error.notAllowedToAccessPage,You are not allowed to access this page.,لا يسمح لك الوصول إلى هذه الصّفحة.,لا يسمح لك الوصول إلى هذه الصّفحة.,لا يُسمح لك بالوصول إلى هذه الصفحة.,with,1,0,[without] lacks the required preposition: يسمح لك بالوصول
+error.notAllowedToPerformAction,You are not allowed to perform this action.,لا يسمح لك القيام بهذه العمليّة.,لا يسمح لك القيام بهذه العمليّة.,لا يُسمح لك بتنفيذ هذه العملية.,with,1,0,[without] lacks the required preposition: يسمح لك بالقيام
+error.previewing,There was a problem previewing this document.,حدث خطأ في اثناء معاينة هذا المستند.,حدث خطأ في اثناء معاينة هذا المستند.,حدث خطأ أثناء معاينة هذا المستند.,with,1,0,[without] keeps اثناء without its hamza
+error.problemUploadingFile,There was a problem while uploading the file.,حدث خطأ اثناء رفع الملفّ.,حدث خطأ اثناء رفع الملفّ.,حدث خطأ أثناء رفع الملف.,with,1,0,[without] keeps اثناء without its hamza
+error.revertingDocument,There was a problem while reverting this document.,كان هناك مشكلة أثناء استعادة هذا الوثيقة.,حدثت مشكلة أثناء إرجاع هذا المستند.,حدثت مشكلة أثناء إرجاع هذا المستند.,same text,,,
+error.unauthorized,"Unauthorized, you must be logged in to make this request.",غير مصرّح لك ، عليك أن تقوم بتسجيل الدّخول لتتمكّن من تقديم هذا الطّلب.,غير مصرّح لك ، عليك أن تقوم بتسجيل الدّخول لتتمكّن من تقديم هذا الطّلب.,غير مصرّح لك، عليك أن تقوم بتسجيل الدّخول لتتمكّن من تقديم هذا الطّلب.,with,0,0,[with] removes the stray space before the comma
+error.userLocked,This user is locked due to having too many failed login attempts.,تمّ قفل هذا المستخدم نظرًا لوجود عدد كبير من محاولات تسجيل الدّخول الغير ناجحة.,تمّ قفل هذا المستخدم نظرًا لوجود عدد كبير من محاولات تسجيل الدّخول الغير ناجحة.,تمّ قفل هذا المستخدم نظرًا لوجود عدد كبير من محاولات تسجيل الدّخول غير الناجحة.,with,1,0,[without] keeps the ungrammatical الغير ناجحة
+error.usernameAlreadyRegistered,A user with the given username is already registered.,المستخدم بالاسم المعطى مسجل بالفعل.,المستخدم بالاسم المعطى مسجل بالفعل.,يوجد مستخدم مسجل بالفعل بهذا الاسم.,with,0,0,[with] is natural; [without]'s بالاسم المعطى is a stiff calque
+error.valueMustBeUnique,Value must be unique,على القيمة أن تكون فريدة,يجب أن تكون القيمة فريدة,على القيمة أن تكون فريدة,tie,0,0,
+fields.addUpload,Add Upload,أضف تحميل,أضف تحميل,أضف ملفًا,with,1,0,[without]'s أضف تحميل lacks the accusative and suggests a download
+fields.enterURL,Enter a URL,ادخل عنوان URL,ادخل عنوان URL,أدخل عنوان URL,with,1,0,"[without] keeps ادخل, ""go in""; should be أدخل"
+fields.linkedTo,Linked to <0>{{label}}</0>,تمّ الرّبط ل <0>{{label}}</0>,تمّ الرّبط ل <0>{{label}}</0>,مرتبط بـ <0>{{label}}</0>,with,1,0,[without] has a detached ل and the wrong preposition
+fields.removeRelationship,Remove Relationship,حذف العلاقة,حذف العلاقة,إزالة العلاقة,with,0,0,إزالة is remove; حذف suggests deleting the item
+fields.removeUpload,Remove Upload,حذف المحتوى المرفوع,حذف المحتوى المرفوع,إزالة المحتوى المرفوع,with,0,0,إزالة is remove; حذف suggests deleting the file
+fields.saveChanges,Save changes,حفظ التّغييرات,حفظ التّغييرات,حفظ التغييرات,tie,0,0,
+fields.selectFieldsToEdit,Select fields to edit,حدّد الحقول اللتي تريد تعديلها,حدّد الحقول اللتي تريد تعديلها,حدِّد الحقول التي تريد تعديلها,with,1,0,[without] keeps the misspelling اللتي
+fields.toggleBlock,Toggle block,Toggle block,تبديل وحدة المحتوى,تبديل وحدة المحتوى,same text,,,
+general.aboutToTrash,You are about to move the {{label}} <1>{{title}}</1> to the trash. Are you sure?,أنت على وشك نقل {{label}} <1>{{title}}</1> إلى القمامة. هل أنت متأكد؟,أنت على وشك نقل {{label}} <1>{{title}}</1> إلى سلة المهملات. هل أنت متأكد؟,أنت على وشك نقل {{label}} <1>{{title}}</1> إلى سلة المهملات. هل أنت متأكد؟,same text,,,
+general.aboutToTrashCount,You are about to move {{count}} {{label}} to the trash,أنت على وشك نقل {{count}} {{label}} إلى المهملات,أنت على وشك نقل {{count}} {{label}} إلى المهملات,أنت على وشك نقل {{count}} {{label}} إلى سلة المهملات,tie,0,0,
+general.addBelow,Add Below,أضف في الاسفل,أضف في الاسفل,أضف أسفل,with,1,0,[without] keeps الاسفل without its hamza
+general.addFilter,Add Filter,أضف فلتر,أضف فلتر,أضف تصفية,with,1,0,[without]'s أضف فلتر needs the accusative فلترًا
+general.allLocales,All locales,جميع المواقع,جميع اللغات,جميع اللغات,same text,,,
+general.changesNotSaved,"Your changes have not been saved. If you leave now, you will lose your changes.",لم يتمّ حفظ التّغييرات. إن غادرت الآن ، ستفقد تغييراتك.,لم يتمّ حفظ التّغييرات. إن غادرت الآن ، ستفقد تغييراتك.,لم يتمّ حفظ التّغييرات. إن غادرت الآن، ستفقد تغييراتك.,with,0,0,[with] removes the stray space before the comma
+general.clear,Clear,واضح,مسح,مسح,same text,,,
+general.columnToSort,Column to Sort,التّرتيب حسب العامود,التّرتيب حسب العامود,التّرتيب حسب العمود,with,1,0,[without] keeps the misspelling العامود
+general.confirmDuplication,Confirm duplication,تأكيد التّكرار,تأكيد التّكرار,تأكيد الاستنساخ,with,0,0,التكرار means repetition; الاستنساخ is duplicating
+general.copying,Copying,نسخ,جاري النسخ,جارٍ النسخ,with,1,0,[without] writes جاري; correct form is جارٍ
+general.createNew,Create New,أنشاء جديد,إنشاء جديد,إنشاء جديد,same text,,,
+general.dark,Dark,غامق,غامق,داكن,tie,0,0,
+general.deletePermanently,Skip trash and delete permanently,تجاوز السلة واحذف بشكل دائم,تجاوز السلة واحذف بشكل دائم,تجاوز سلة المهملات واحذف بشكل دائم,tie,0,0,
+general.document,Document,وثيقة,وثيقة,مستند,tie,0,0,
+general.documentIsTrashed,This {{label}} is trashed and is read-only.,تم تحويل {{label}} هذا إلى المهملات وهو للقراءة فقط.,تم تحويل {{label}} هذا إلى المهملات وهو للقراءة فقط.,تم نقل {{label}} هذا إلى سلة المهملات، وهو للقراءة فقط.,with,0,0,تم نقل إلى سلة is natural; تحويل means convert
+general.documents,Documents,وثائق,وثائق,مستندات,tie,0,0,
+general.editAll,Edit all,تحرير الكل,تحرير الكل,تعديل الكل,tie,0,0,
+general.emptyTrash,Empty trash,أفرغ القمامة,إفراغ سلة المهملات,أفرغ سلة المهملات,tie,0,0,
+general.emptyTrashLabel,Empty {{label}} trash,أفرغ سلة المحذوفات {{label}},إفراغ سلة المهملات من {{label}},أفرغ سلة المهملات الخاصة بـ {{label}},tie,0,0,
+general.false,False,كاذب,كاذب,خطأ,with,0,0,خطأ is the usual boolean label; كاذب suggests a liar
+general.move,Move,تحرك,نقل,نقل,same text,,,
+general.moveDown,Move Down,التّحريك إلى الأسفل,التّحريك إلى الأسفل,نقل إلى الأسفل,tie,0,0,
+general.moveUp,Move Up,التّحريك إلى الأعلى,التّحريك إلى الأعلى,نقل إلى الأعلى,tie,0,0,
+general.moving,Moving,التحرك,جاري النقل,جارٍ النقل,with,1,0,[without] writes جاري; correct form is جارٍ
+general.newLabel,New {{label}},جديد {{label}},جديد {{label}},{{label}} جديد,with,1,0,[without]'s word order is wrong: adjective before the noun
+general.noResults,No {{label}} found. Either no {{label}} exist yet or none match the filters you've specified above.,لا يوجد {{label}}. إما أن لا {{label}} موجودة حتى الآن أو لا تتطابق مع عوامل التصفية التي حددتها أعلاه.,لا يوجد {{label}}. إما أن لا {{label}} موجودة حتى الآن أو لا تتطابق مع عوامل التصفية التي حددتها أعلاه.,لا يوجد {{label}}. إما أنه لم تُنشأ {{label}} بعد، أو لا تتطابق أيٌّ منها مع عوامل التصفية التي حددتها أعلاه.,with,1,0,[without]'s إما أن لا {{label}} موجودة is ungrammatical
+general.noResultsDescription,Either none exist or none match the filters you've specified above.,إما أن لا يوجد شيء أو أنه لا يوجد شيء يطابق الفلاتر التي حددتها أعلاه.,إما أن لا يوجد شيء أو أنه لا يوجد شيء يطابق الفلاتر التي حددتها أعلاه.,إما ألا توجد عناصر، أو لا يتطابق أيٌّ منها مع عوامل التصفية التي حددتها أعلاه.,with,0,0,[without] stays clumsy: إما أن لا يوجد شيء أو أنه
+general.noTrashResults,No {{label}} in trash.,لا {{label}} في المهملات.,لا {{label}} في المهملات.,لا {{label}} في سلة المهملات.,tie,0,0,
+general.noUpcomingEventsScheduled,No upcoming events scheduled.,لا يوجد أحداث مقبلة مجدولة.,لا يوجد أحداث مقبلة مجدولة.,لا توجد أحداث قادمة مجدولة.,tie,0,0,
+general.noValue,No value,لا يوجد قيمة,لا توجد قيمة,لا توجد قيمة,same text,,,
+general.payloadSettings,Payload Settings,الإعدادات,الإعدادات,إعدادات Payload,with,0,0,[with] keeps the product name that [without] drops
+general.reloadDocument,Reload document,أعد تحميل الوثيقة,أعد تحميل الوثيقة,أعد تحميل المستند,tie,0,0,
+general.restoreAsPublished,Restore as published version,استعادة كإصدار منشور,استعادة كإصدار منشور,استعادة كنسخة منشورة,tie,0,0,
+general.restoring,Restoring...,"احترم معنى النص الأصلي في سياق Payload. هنا قائمة بالمصطلحات الشائعة في Payload التي تحمل معانٍ محددة جدًا:
+    - Collection: المجموعة هي مجموعة من الوثائق التي تتشارك في الهيكل والغرض المشترك. تُستخدم المجموعات لتنظيم وإدارة المحتوى في Payload.",جارٍ الاستعادة...,تتمّ الاستعادة...,tie,0,0,
+general.row,Row,سطر,صف,صف,same text,,,
+general.rows,Rows,أسطُر,صفوف,صفوف,same text,,,
+general.saveChanges,Save Changes,احفظ التغييرات,احفظ التغييرات,حفظ التغييرات,tie,0,0,
+general.schedulePublishFor,Schedule publish for {{title}},جدولة النشر لـ {{العنوان}},جدولة النشر لـ {{title}},جدولة النشر لـ {{title}},same text,,,
+general.submissionSuccessful,Submission Successful.,تمت الإرسال بنجاح.,تم الإرسال بنجاح.,تم الإرسال بنجاح.,same text,,,
+general.submitting,Submitting...,جاري التقديم...,جاري التقديم...,جاري الإرسال...,with,1,1,Both keep جاري; [with]'s الإرسال fits submitting better than التقديم
+general.titleRestored,"{{label}} ""{{title}}"" successfully restored.","تمت استعادة ""{{title}}"" ""{{label}}"" بنجاح.","تمت استعادة {{label}} ""{{title}}"" بنجاح.","تمت استعادة {{label}} ""{{title}}"" بنجاح.",same text,,,
+general.titleTrashed,"{{label}} ""{{title}}"" moved to trash.","""{{label}}"" ""{{title}}"" تم نقلها إلى سلة المهملات.","تم نقل {{label}} ""{{title}}"" إلى سلة المهملات.","{{label}} ""{{title}}"" تم نقلها إلى سلة المهملات.",without,0,0,[without]'s تم نقل fits any label; [with]'s نقلها forces feminine
+general.unlock,Unlock,افتح,إلغاء القفل,فتح القفل,tie,0,0,
+general.uploadingBulk,Uploading {{current}} of {{total}},جاري التحميل {{current}} من {{total}},جاري التحميل {{current}} من {{total}},جاري الرفع {{current}} من {{total}},with,1,1,Both keep جاري; [without]'s التحميل also reads as downloading
+localization.cannotCopySameLocale,Cannot copy to the same locale,لا يمكن النسخ إلى نفس الموقع,لا يمكن النسخ إلى نفس اللغة,لا يمكن النسخ إلى اللغة نفسها,tie,0,0,
+localization.copyToLocale,Copy to locale,نسخ إلى الموقع المحلي,نسخ إلى اللغة,نسخ إلى اللغة,same text,,,
+localization.localeToPublish,Locale to publish,الموقع للنشر,اللغة للنشر,اللغة المراد نشرها,tie,0,0,
+localization.selectedLocales,Selected Locales,المواقع المختارة,اللغات المختارة,اللغات المختارة,same text,,,
+localization.selectLocaleToCopy,Select locale to copy,حدد الموقع المحلي للنسخ,حدد اللغة للنسخ,اختر اللغة للنسخ,tie,0,0,
+localization.selectLocaleToDuplicate,Select locales to duplicate,اختر المواقع للتكرار,اختر اللغات للتكرار,اختر اللغات للاستنساخ,with,0,0,التكرار means repetition; الاستنساخ is duplicating
+operators.within,within,في غضون,في غضون,ضمن,with,1,0,[without]'s في غضون is only for time; operator means inside
+upload.bulkUpload,Bulk Upload,تحميل بالجملة,تحميل بالجملة,رفع بالجملة,with,1,0,[without]'s تحميل can be read as bulk download
+upload.crop,Crop,محصول,قص,قص,same text,,,
+upload.cropToolDescription,"Drag the corners of the selected area, draw a new area or adjust the values below.",اسحب الزوايا المحددة للمنطقة، رسم منطقة جديدة أو قم بضبط القيم أدناه.,اسحب الزوايا المحددة للمنطقة، رسم منطقة جديدة أو قم بضبط القيم أدناه.,اسحب زوايا المنطقة المحددة، أو ارسم منطقة جديدة، أو اضبط القيم أدناه.,with,1,0,[without] misplaces المحددة and mixes a noun among commands
+upload.dragAndDrop,Drag and drop a file,قم بسحب وإسقاط ملفّ,قم بسحب وإسقاط ملفّ,اسحب ملفًا وأفلته,with,0,0,[with] is idiomatic; إسقاط for drop is a stiff calque
+upload.dragAndDropHere,or drag and drop a file here,أو اسحب الملفّ وأفلته هنا,أو اسحب الملفّ وأفلته هنا,أو اسحب ملفًا وأفلته هنا,tie,0,0,
+upload.fileName,File Name,اسم الملفّ,اسم الملفّ,اسم الملف,tie,0,0,
+upload.fileSize,File Size,حجم الملفّ,حجم الملفّ,حجم الملف,tie,0,0,
+upload.filesToUpload,Files to Upload,ملفات للتحميل,ملفات للتحميل,ملفات للرفع,with,1,0,[without]'s للتحميل reads as files to download
+upload.fileToUpload,File to Upload,ملف للتحميل,ملف للتحميل,ملف للرفع,with,1,0,[without]'s للتحميل reads as a file to download
+upload.focalPointDescription,Drag the focal point directly on the preview or adjust the values below.,اسحب النقطة المركزية مباشرة على المعاينة أو قم بضبط القيم أدناه.,اسحب النقطة المركزية مباشرة على المعاينة أو قم بضبط القيم أدناه.,اسحب نقطة التركيز مباشرة على المعاينة أو اضبط القيم أدناه.,with,1,0,"[without]'s النقطة المركزية means centre point, not focal point"
+upload.height,Height,الطّول,الارتفاع,الارتفاع,same text,,,
+upload.selectFile,Select a file,اختر ملفّ,اختر ملفّ,اختر ملفًا,with,1,0,"[without] keeps ملفّ, which needs the accusative ملفًا"
+upload.setFocalPoint,Set focal point,حدد النقطة البؤرية,حدد النقطة البؤرية,حدّد نقطة التركيز,tie,0,0,
+upload.sizes,Sizes,الاحجام,الأحجام,الأحجام,same text,,,
+validation.invalidBlock,"The block ""{{block}}"" is not allowed.","الكتلة ""{{block}}"" غير مسموح بها.","الكتلة ""{{block}}"" غير مسموح بها.","وحدة المحتوى ""{{block}}"" غير مسموح بها.",tie,0,0,
+validation.invalidBlocks,This field contains blocks that are no longer allowed: {{blocks}}.,هذا الحقل يحتوي على كتل لم تعد مسموحًا بها: {{blocks}}.,هذا الحقل يحتوي على كتل لم تعد مسموحًا بها: {{blocks}}.,هذا الحقل يحتوي على وحدات لم تعد مسموحًا بها: {{blocks}}.,tie,0,0,
+validation.invalidSelections,This field has the following invalid selections:,هذا الحقل لديه الاختيارات الغير صالحة التالية:,هذا الحقل لديه الاختيارات الغير صالحة التالية:,هذا الحقل يحتوي على الاختيارات غير الصالحة التالية:,with,1,0,[without] keeps the ungrammatical الغير صالحة
+validation.latitudeOutOfBounds,Latitude must be between -90 and 90.,يجب أن تكون العرض بين -90 و 90.,يجب أن يكون خط العرض بين -90 و 90.,يجب أن يكون خط العرض بين -90 و 90.,same text,,,
+validation.longerThanMin,This value must be longer than the minimum length of {{minLength}} characters.,يجب أن يكون هذا القيمة أطول من الحد الأدنى للطول الذي هو {{minLength}} أحرف.,يجب أن تكون هذه القيمة أطول من الحد الأدنى للطول الذي هو {{minLength}} أحرف.,يجب أن تكون هذه القيمة أطول من الحد الأدنى للطول الذي هو {{minLength}} أحرف.,same text,,,
+validation.longitudeOutOfBounds,Longitude must be between -180 and 180.,يجب أن تكون الخطوط الطولية بين -180 و 180.,يجب أن يكون خط الطول بين -180 و 180.,يجب أن يكون خط الطول بين -180 و 180.,same text,,,
+validation.notValidDate,"""{{value}}"" is not a valid date.","""{{value}}"" ليس تاريخا صالحا.","""{{value}}"" ليس تاريخا صالحا.","""{{value}}"" ليس تاريخًا صالحًا.",tie,0,0,
+validation.username,"Please enter a valid username. Can contain letters, numbers, hyphens, periods and underscores.",يرجى إدخال اسم مستخدم صالح. يمكن أن يحتوي على أحرف، أرقام، شرطات، فواصل وشرطات سفلية.,يرجى إدخال اسم مستخدم صالح. يمكن أن يحتوي على أحرف، وأرقام، وشرطات، ونقاط، وشرطات سفلية.,يرجى إدخال اسم مستخدم صالح. يمكن أن يحتوي على أحرف، أرقام، شرطات، فواصل وشرطات سفلية.,without,0,1,[with] says فواصل (commas) where English says periods
+validation.validUploadID,This field is not a valid upload ID.,هذا الحقل ليس معرّف تحميل صالح.,هذا الحقل ليس معرّف تحميل صالح.,هذا الحقل ليس معرّف رفع صالح.,with,1,1,Both need صالحًا; [with]'s رفع is clearer than تحميل
+version.aboutToRestore,You are about to restore this {{label}} document to the state that it was in on {{versionDate}}.,أنت على وشك استرجاع هذا المستند {{label}} إلى الحالة التّي كان عليها في {{versionDate}}.,أنت على وشك استرجاع هذا المستند {{label}} إلى الحالة التّي كان عليها في {{versionDate}}.,أنت على وشك استعادة هذا المستند {{label}} إلى الحالة التي كان عليها في {{versionDate}}.,tie,0,0,
+version.aboutToRestoreGlobal,You are about to restore the global {{label}} to the state that it was in on {{versionDate}}.,أنت على وشك استرجاع الاعداد العامّ {{label}} إلى الحالة التي كان عليها في {{versionDate}}.,أنت على وشك استرجاع الاعداد العامّ {{label}} إلى الحالة التي كان عليها في {{versionDate}}.,أنت على وشك استعادة الإعداد العامّ {{label}} إلى الحالة التي كان عليها في {{versionDate}}.,with,1,0,[without] keeps الاعداد without its hamza
+version.aboutToRevertToPublished,You are about to revert this document's changes to its published state. Are you sure?,أنت على وشك إعادة هذا المستند إلى حالته المنشورة. هل أنت متأكّد؟,أنت على وشك إعادة هذا المستند إلى حالته المنشورة. هل أنت متأكّد؟,أنت على وشك الرجوع بتغييرات هذا المستند إلى حالته المنشورة. هل أنت متأكّد؟,without,0,0,[with]'s الرجوع بتغييرات is a confusing literal rendering
+version.aboutToUnpublishIn,You are about to unpublish this document in {{locale}}. Are you sure?,أنت على وشك إلغاء نشر هذا الوثيقة في {{locale}}. هل أنت متأكد؟,أنت على وشك إلغاء نشر هذا المستند في {{locale}}. هل أنت متأكد؟,أنت على وشك إلغاء نشر هذا المستند في {{locale}}. هل أنت متأكد؟,same text,,,
+version.changedFieldsCount_one,{{count}} changed field,{{count}} قام بتغيير الحقل,تم تغيير {{count}} حقل,{{count}} حقل تم تغييره,tie,0,0,
+version.compareVersions,Compare Versions,قارن الإصدارات,قارن الإصدارات,قارن النسخ,tie,0,0,
+version.confirmVersionRestoration,Confirm Version Restoration,تأكيد إستعادة النّسخة,تأكيد إستعادة النّسخة,تأكيد استعادة النسخة,with,1,0,[without] keeps إستعادة with a wrong hamza
+version.currentlyPublished,Currently Published,نشر حاليا,نشر حاليا,منشور حاليًا,with,1,0,"[without]'s نشر حاليا reads as past verb with ""currently"""
+version.currentlyViewing,Currently viewing,تمت المشاهدة حاليا,تمت المشاهدة حاليا,يتم عرضها حاليًا,with,1,0,"[without] says ""was watched currently"", a wrong meaning"
+version.moreVersions,More versions...,المزيد من الإصدارات...,المزيد من الإصدارات...,المزيد من النسخ...,tie,0,0,
+version.noFurtherVersionsFound,No further versions found,لم يتمّ العثور على نسخات أخرى,لم يتمّ العثور على نسخات أخرى,لم يتم العثور على نسخ أخرى,with,1,0,[without] uses نسخات; the plural is نسخ
+version.previouslyPublished,Previously Published,نشر سابقا,نشر سابقا,منشور سابقًا,with,0,0,منشور سابقًا is a clear status; bare نشر is ambiguous
+version.publishAllLocales,Publish all locales,نشر جميع المواقع,نشر جميع اللغات,نشر جميع اللغات,same text,,,
+version.publishing,Publishing,نشر,جارٍ النشر,جاري النشر...,without,0,1,[with] writes جاري; correct form is جارٍ
+version.restoredSuccessfully,Restored Successfully.,تمّت الاستعادة بنحاح.,تمّت الاستعادة بنحاح.,تمّت الاستعادة بنجاح.,with,1,0,[without] keeps the typo بنحاح
+version.reverting,Reverting...,يتمّ الاسترجاع...,يتمّ الاسترجاع...,جارٍ الرجوع...,tie,0,0,
+version.schedulePublish,Schedule Publish,جدول النشر,جدول النشر,جدولة النشر,with,1,0,"[without]'s جدول النشر reads as ""publishing timetable"", not the action"
+version.showLocales,Show locales:,اظهر اللّغات:,اظهر اللّغات:,إظهار اللغات:,with,1,0,[without] keeps اظهر without its hamza
+version.specificVersion,Specific Version,الإصدار المحدد,الإصدار المحدد,النسخة المحددة,tie,0,0,
+version.unpublish,Unpublish,الغاء النّشر,الغاء النّشر,إلغاء النشر,with,1,0,[without] keeps الغاء without its hamza
+version.unpublishedSuccessfully,Unpublished successfully.,تم الإلغاء بنجاح.,تم الإلغاء بنجاح.,تم إلغاء النشر بنجاح.,with,1,0,"[without] says ""cancelled successfully"" and loses the unpublishing"
+version.unpublishing,Unpublishing...,يتمّ الغاء النّشر...,يتمّ الغاء النّشر...,جاري إلغاء النشر...,with,1,1,[without] misspells الغاء; [with] fixes it but writes جاري
+version.versionCount_many,{{count}} versions found,تمّ العثور على {{count}} نُسخ,تمّ العثور على {{count}} نُسخ,تمّ العثور على {{count}} نسخة,with,1,0,"Many form (11-99) takes singular نسخة, not نُسخ"
+version.versionCount_one,{{count}} version found,تمّ العثور على {{count}} من النّسخ,تمّ العثور على {{count}} نسخة,تمّ العثور على نسخة واحدة,with,0,0,"نسخة واحدة is proper Arabic; ""1 نسخة"" is awkward"
+version.versionCount_other,{{count}} versions found,تمّ العثور على {{count}} نُسخ,تمّ العثور على {{count}} نُسخ,تمّ العثور على {{count}} نسخ,tie,0,0,

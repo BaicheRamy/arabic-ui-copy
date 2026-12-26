@@ -1,0 +1,205 @@
+key,english,original,without_skill,with_skill,better,mistake_without,mistake_with,reason
+authentication.beginCreateFirstUser,"To begin, create your first user.","للبدء, قم بإنشاء المستخدم الأوّل.",للبدء، قم بإنشاء المستخدم الأوّل.,للبدء، قم بإنشاء المستخدم الأوّل.,same text,,,
+authentication.checkYourEmailForPasswordReset,"If the email address is associated with an account, you will receive instructions to reset your password shortly. Please check your spam or junk mail folder if you don't see the email in your inbox.",إذا كان عنوان البريد الإلكتروني مرتبطًا بحساب، فستتلقى تعليمات لإعادة تعيين كلمة المرور قريبًا. يرجى التحقق من مجلد البريد العشوائي أو السبام إذا لم تر البريد الإلكتروني في صندوق الوارد.,إذا كان عنوان البريد الإلكتروني مرتبطًا بحساب، فستتلقى قريبًا تعليمات لإعادة تعيين كلمة المرور. يرجى التحقق من مجلد البريد العشوائي (Spam) إذا لم تجد الرسالة في صندوق الوارد.,إذا كان عنوان البريد الإلكتروني مرتبطًا بحساب، فستتلقى تعليمات لإعادة تعيين كلمة المرور قريبًا. يرجى التحقق من مجلد البريد العشوائي أو السبام إذا لم تر البريد الإلكتروني في صندوق الوارد.,without,0,0,[without] removes the redundant العشوائي أو السبام and reads better
+authentication.emailSent,Email Sent,تمّ ارسال البريد الإلكتروني,تمّ إرسال البريد الإلكتروني,تمّ إرسال البريد الإلكتروني,same text,,,
+authentication.forceUnlock,Force Unlock,إجبار فتح القفل,فرض فتح القفل,إجبار فتح القفل,without,0,0,فرض collocates with an action; إجبار takes a person
+authentication.forgotPasswordEmailInstructions,Please enter your email below. You will receive an email message with instructions on how to reset your password.,يرجى إدخال البريد الالكتروني أدناه. ستتلقّى رسالة بريد إلكتروني تحتوي على إرشادات حول كيفيّة إعادة تعيين كلمة المرور الخاصّة بك.,يرجى إدخال بريدك الإلكتروني أدناه. ستتلقّى رسالة بريد إلكتروني تحتوي على إرشادات حول كيفيّة إعادة تعيين كلمة المرور الخاصّة بك.,يرجى إدخال البريد الإلكتروني أدناه. ستتلقّى رسالة بريد إلكتروني تحتوي على إرشادات حول كيفيّة إعادة تعيين كلمة المرور الخاصّة بك.,tie,0,0,
+authentication.generatingNewAPIKeyWillInvalidate,Generating a new API key will <1>invalidate</1> the previous key. Are you sure you wish to continue?,سيؤدّي إنشاء مفتاح API جديد إلى <1> إبطال </ 1> المفتاح السّابق. هل أنت متأكّد أنّك تريد المتابعة؟,سيؤدّي إنشاء مفتاح API جديد إلى <1>إبطال</1> المفتاح السّابق. هل أنت متأكّد أنّك تريد المتابعة؟,سيؤدّي توليد مفتاح API جديد إلى <1>إبطال</1> المفتاح السّابق. هل أنت متأكّد أنّك تريد المتابعة؟,tie,0,0,
+authentication.loggedIn,"To log in with another user, you should <0>log out</0> first.",لتسجيل الدّخول مع مستخدم آخر ، يجب عليك <0> تسجيل الخروج </0> أوّلاً.,لتسجيل الدّخول بمستخدم آخر، يجب عليك <0>تسجيل الخروج</0> أوّلاً.,لتسجيل الدّخول مع مستخدم آخر، يجب عليك <0>تسجيل الخروج</0> أوّلاً.,without,0,0,مع means along with another user; بمستخدم avoids that
+authentication.loggedInChangePassword,"To change your password, go to your <0>account</0> and edit your password there.",لتغيير كلمة المرور الخاصّة بك ، انتقل إلى <0>حسابك</0> وقم بتعديل كلمة المرور هناك.,لتغيير كلمة المرور الخاصّة بك، انتقل إلى <0>حسابك</0> وقم بتعديل كلمة المرور هناك.,لتغيير كلمة المرور الخاصّة بك، انتقل إلى <0>حسابك</0> وقم بتعديل كلمة المرور هناك.,same text,,,
+authentication.loggingOut,Logging out...,تسجيل الخروج...,جارٍ تسجيل الخروج...,تسجيل الخروج...,without,0,0,[without] shows logout is in progress; [with] reads as the command
+authentication.loginWithAnotherUser,"To log in with another user, you should <0>log out</0> first.",لتسجيل الدخول مع مستخدم آخر ، يجب عليك <0> تسجيل الخروج </0> أوّلاً.,لتسجيل الدخول بمستخدم آخر، يجب عليك <0>تسجيل الخروج</0> أوّلاً.,لتسجيل الدخول مع مستخدم آخر، يجب عليك <0>تسجيل الخروج</0> أوّلاً.,without,0,0,مع means along with another user; بمستخدم avoids that
+authentication.newAccountCreated,"A new account has just been created for you to access <a href=""{{serverURL}}"">{{serverURL}}</a> Please click on the following link or paste the URL below into your browser to verify your email: <a href=""{{verificationURL}}"">{{verificationURL}}</a><br> After verifying your email, you will be able to log in successfully.","تمّ إنشاء حساب جديد لتتمكّن من الوصول إلى <a href=""{{serverURL}}""> {{serverURL}} </a> الرّجاء النّقر فوق الرّابط التّالي أو لصق عنوان URL أدناه في متصفّحّك لتأكيد بريدك الإلكتروني : <a href=""{{verificationURL}}""> {{verificationURL}} </a> <br> بعد التّحقّق من بريدك الإلكتروني ، ستتمكّن من تسجيل الدّخول بنجاح.","تمّ إنشاء حساب جديد لتتمكّن من الوصول إلى <a href=""{{serverURL}}"">{{serverURL}}</a> الرّجاء النّقر فوق الرّابط التّالي أو لصق عنوان URL أدناه في متصفّحك لتأكيد بريدك الإلكتروني: <a href=""{{verificationURL}}"">{{verificationURL}}</a><br> بعد التّحقّق من بريدك الإلكتروني، ستتمكّن من تسجيل الدّخول بنجاح.","تمّ إنشاء حساب جديد لتتمكّن من الوصول إلى <a href=""{{serverURL}}"">{{serverURL}}</a>. الرّجاء النّقر فوق الرّابط التّالي أو لصق عنوان URL أدناه في متصفّحك لتأكيد بريدك الإلكتروني: <a href=""{{verificationURL}}"">{{verificationURL}}</a><br> بعد التّحقّق من بريدك الإلكتروني، ستتمكّن من تسجيل الدّخول بنجاح.",with,0,0,[with] also separates the two sentences with a full stop
+authentication.stayLoggedIn,Stay logged in,ابق متّصلًا,البقاء متّصلًا,البقاء مسجَّل الدخول,with,0,0,[with] says logged in; [without]'s متّصلًا means connected
+authentication.successfullyRegisteredFirstUser,Successfully registered first user.,تم تسجيل العضو الأول بنجاح.,تم تسجيل المستخدم الأول بنجاح.,تم تسجيل المستخدم الأول بنجاح.,same text,,,
+authentication.unableToVerify,Unable to Verify,غير قادر على التحقق من,تعذّر التحقّق,تعذّر التحقّق,same text,,,
+authentication.verify,Verify,قم بالتّحقّق,تحقّق,قم بالتّحقّق,tie,0,0,
+authentication.verifyUser,Verify User,قم بالتّحقّق من المستخدم,التحقّق من المستخدم,قم بالتّحقّق من المستخدم,tie,0,0,
+authentication.verifyYourEmail,Verify your email,قم بتأكيد بريدك الألكتروني,قم بتأكيد بريدك الإلكتروني,قم بتأكيد بريدك الإلكتروني,same text,,,
+authentication.youAreInactive,You haven't been active in a little while and will shortly be automatically logged out for your own security. Would you like to stay logged in?,لم تكن نشطًا منذ فترة قصيرة وسيتمّ تسجيل خروجك قريبًا تلقائيًا من أجل أمنك. هل ترغب في البقاء مسجّلا؟,لم تقم بأي نشاط منذ فترة، وسيتمّ تسجيل خروجك تلقائيًا قريبًا من أجل أمنك. هل ترغب في البقاء مسجّل الدخول؟,لم تكن نشطًا منذ فترة قصيرة وسيتمّ تسجيل خروجك قريبًا تلقائيًا من أجل أمنك. هل ترغب في البقاء مسجَّل الدخول؟,without,0,0,[without]'s opening is clear; [with]'s منذ فترة قصيرة is muddled
+authentication.youAreReceivingResetPassword,"You are receiving this because you (or someone else) have requested the reset of the password for your account. Please click on the following link, or paste this into your browser to complete the process:",أنت تتلقّى هذا البريد الالكتروني لأنّك (أو لأنّ شخص آخر) طلبت إعادة تعيين كلمة المرور لحسابك. الرّجاء النّقر فوق الرّابط التّالي ، أو لصق هذا الرّابط في متصفّحك لإكمال العمليّة:,أنت تتلقّى هذه الرسالة لأنّك (أو لأنّ شخصًا آخر) طلبت إعادة تعيين كلمة المرور لحسابك. الرّجاء النّقر فوق الرّابط التّالي، أو لصقه في متصفّحك لإكمال العمليّة:,أنت تتلقّى هذا البريد الإلكتروني لأنّك (أو لأنّ شخصًا آخر) طلبت إعادة تعيين كلمة المرور لحسابك. الرّجاء النّقر فوق الرّابط التّالي، أو لصق هذا الرّابط في متصفّحك لإكمال العمليّة:,tie,0,0,
+authentication.youDidNotRequestPassword,"If you did not request this, please ignore this email and your password will remain unchanged.",إن لم تطلب هذا ، يرجى تجاهل هذا البريد الإلكتروني وستبقى كلمة مرورك ذاتها بدون تغيير.,إن لم تطلب هذا، يرجى تجاهل هذا البريد الإلكتروني وستبقى كلمة مرورك كما هي دون تغيير.,إن لم تطلب هذا، يرجى تجاهل هذا البريد الإلكتروني وستبقى كلمة مرورك ذاتها بدون تغيير.,tie,0,0,
+dashboard.addButton,Add +,اضف +,أضف +,أضف +,same text,,,
+dashboard.addWidget,Add Widget,أضف الواجهة البيانية,إضافة أداة,أضف أداة,tie,0,0,
+dashboard.deleteWidget,Delete widget {{id}},حذف الودجت {{id}},حذف الأداة {{id}},حذف الأداة {{id}},same text,,,
+dashboard.discardMessage,You have unsaved changes to your dashboard layout. Are you sure you want to discard them?,لديك تغييرات غير محفوظة في تخطيط لوحة التحكم الخاصة بك. هل أنت متأكد أنك تريد التخلي عنها؟,لديك تغييرات غير محفوظة في تخطيط لوحة التحكم الخاصة بك. هل أنت متأكد أنك تريد التخلي عنها؟,لديك تغييرات غير محفوظة في تخطيط لوحة التحكم الخاصة بك. هل أنت متأكد أنك تريد تجاهلها؟,tie,0,0,
+dashboard.discardTitle,Discard changes?,هل تريد التخلص من التغييرات؟,هل تريد التخلص من التغييرات؟,هل تريد تجاهل التغييرات؟,with,0,0,تجاهل is the usual term for discarding changes
+dashboard.editingDashboard,Editing Dashboard,لوحة تحرير,جارٍ تعديل لوحة التحكم,جارٍ تعديل لوحة التحكم,same text,,,
+error.deletingTitle,There was an error while deleting {{title}}. Please check your connection and try again.,حدث خطأ أثناء حذف {{title}}. يرجى التحقق من الاتصال الخاص بك والمحاولة مرة أخرى.,حدث خطأ أثناء حذف {{title}}. يرجى التحقق من اتصالك والمحاولة مرة أخرى.,حدث خطأ أثناء حذف {{title}}. يرجى التحقق من الاتصال الخاص بك والمحاولة مرة أخرى.,tie,0,0,
+error.documentNotFound,"The document with ID {{id}} could not be found. It may have been deleted or never existed, or you may not have access to it.",لم يتم العثور على المستند بالمعرف {{id}}. قد يكون قد تم حذفه أو لم يكن موجودًا أصلاً ، أو قد لا يكون لديك الوصول إليه.,لم يتم العثور على المستند ذي المعرّف {{id}}. ربما تم حذفه أو لم يكن موجودًا أصلًا، أو ربما ليست لديك صلاحية الوصول إليه.,لم يتم العثور على المستند بالمعرف {{id}}. قد يكون قد تم حذفه أو لم يكن موجودًا أصلاً، أو قد لا يكون لديك إذن بالوصول إليه.,tie,0,0,
+error.emailOrPasswordIncorrect,The email or password provided is incorrect.,البريد الإلكتروني أو كلمة المرور المقدمة غير صحيحة.,البريد الإلكتروني أو كلمة المرور غير صحيحة.,البريد الإلكتروني أو كلمة المرور المقدمة غير صحيحة.,tie,0,0,
+error.notAllowedToAccessPage,You are not allowed to access this page.,لا يسمح لك الوصول إلى هذه الصّفحة.,لا يُسمح لك بالوصول إلى هذه الصّفحة.,لا يُسمح لك بالوصول إلى هذه الصّفحة.,same text,,,
+error.notAllowedToPerformAction,You are not allowed to perform this action.,لا يسمح لك القيام بهذه العمليّة.,لا يُسمح لك بالقيام بهذه العمليّة.,لا يُسمح لك بالقيام بهذه العمليّة.,same text,,,
+error.previewing,There was a problem previewing this document.,حدث خطأ في اثناء معاينة هذا المستند.,حدث خطأ أثناء معاينة هذا المستند.,حدث خطأ أثناء معاينة هذا المستند.,same text,,,
+error.problemUploadingFile,There was a problem while uploading the file.,حدث خطأ اثناء رفع الملفّ.,حدث خطأ أثناء رفع الملفّ.,حدث خطأ أثناء رفع الملفّ.,same text,,,
+error.restoringTitle,There was an error while restoring {{title}}. Please check your connection and try again.,حدث خطأ أثناء استعادة {{title}}. يرجى التحقق من اتصالك وحاول مرة أخرى.,حدث خطأ أثناء استعادة {{title}}. يرجى التحقق من اتصالك والمحاولة مرة أخرى.,حدث خطأ أثناء استعادة {{title}}. يرجى التحقق من اتصالك والمحاولة مرة أخرى.,same text,,,
+error.revertingDocument,There was a problem while reverting this document.,كان هناك مشكلة أثناء استعادة هذا الوثيقة.,حدثت مشكلة أثناء التراجع عن تغييرات هذا المستند.,حدثت مشكلة أثناء الرجوع بهذا المستند إلى حالة سابقة.,tie,0,0,
+error.unauthorized,"Unauthorized, you must be logged in to make this request.",غير مصرّح لك ، عليك أن تقوم بتسجيل الدّخول لتتمكّن من تقديم هذا الطّلب.,غير مصرّح لك، يجب عليك تسجيل الدّخول لتتمكّن من تقديم هذا الطّلب.,غير مصرّح لك، عليك أن تقوم بتسجيل الدّخول لتتمكّن من تقديم هذا الطّلب.,tie,0,0,
+error.unauthorizedAdmin,"Unauthorized, this user does not have access to the admin panel.",غير مصرّح لك بالوصول إلى لوحة التحكّم.,غير مصرّح لك بالوصول إلى لوحة التحكّم.,غير مصرّح، ليس لدى هذا المستخدم صلاحية الوصول إلى لوحة التحكّم.,tie,0,0,
+error.userLocked,This user is locked due to having too many failed login attempts.,تمّ قفل هذا المستخدم نظرًا لوجود عدد كبير من محاولات تسجيل الدّخول الغير ناجحة.,تمّ قفل هذا المستخدم بسبب كثرة محاولات تسجيل الدّخول غير النّاجحة.,تمّ قفل هذا المستخدم نظرًا لوجود عدد كبير من محاولات تسجيل الدّخول غير الناجحة.,tie,0,0,
+error.usernameAlreadyRegistered,A user with the given username is already registered.,المستخدم بالاسم المعطى مسجل بالفعل.,يوجد مستخدم مسجل بالفعل باسم المستخدم هذا.,يوجد مستخدم مسجل بالفعل باسم المستخدم هذا.,same text,,,
+error.valueMustBeUnique,Value must be unique,على القيمة أن تكون فريدة,يجب أن تكون القيمة فريدة,على القيمة أن تكون فريدة,tie,0,0,
+fields.addLink,Add Link,أضف رابط,أضف رابطًا,أضف رابطًا,same text,,,
+fields.addNew,Add new,أضف جديد,إضافة جديد,أضف جديدًا,tie,0,0,
+fields.addNewLabel,Add new {{label}},أضف {{label}} جديد,إضافة {{label}} جديد,أضف {{label}} جديدًا,without,0,0,[with]'s أضف leaves the label without its case; [without] avoids this
+fields.addUpload,Add Upload,أضف تحميل,إضافة ملف مرفوع,أضف ملفًا مرفوعًا,tie,0,0,
+fields.enterURL,Enter a URL,ادخل عنوان URL,أدخل عنوان URL,أدخل عنوان URL,same text,,,
+fields.labelRelationship,{{label}} Relationship,{{label}} علاقة,علاقة {{label}},علاقة {{label}},same text,,,
+fields.linkedTo,Linked to <0>{{label}}</0>,تمّ الرّبط ل <0>{{label}}</0>,مرتبط بـ <0>{{label}}</0>,مرتبط بـ <0>{{label}}</0>,same text,,,
+fields.openInNewTab,Open in new tab,الفتح في علامة تبويب جديدة,فتح في علامة تبويب جديدة,الفتح في علامة تبويب جديدة,tie,0,0,
+fields.passwordsDoNotMatch,Passwords do not match.,كلمة المرور غير مطابقة.,كلمتا المرور غير متطابقتين.,كلمتا المرور غير متطابقتين.,same text,,,
+fields.relatedDocument,Related Document,مستند مربوط,مستند مرتبط,مستند مربوط,without,0,0,مرتبط is related; مربوط means tied
+fields.relationTo,Relation To,ربط ل,مرتبط بـ,الربط بـ,tie,0,0,
+fields.removeRelationship,Remove Relationship,حذف العلاقة,حذف العلاقة,إزالة العلاقة,with,0,0,إزالة is remove; حذف suggests deleting the item
+fields.removeUpload,Remove Upload,حذف المحتوى المرفوع,حذف المحتوى المرفوع,إزالة المحتوى المرفوع,with,0,0,إزالة is remove; حذف suggests deleting the file
+fields.selectFieldsToEdit,Select fields to edit,حدّد الحقول اللتي تريد تعديلها,حدّد الحقول التي تريد تعديلها,حدّد الحقول التي تريد تعديلها,same text,,,
+fields.toggleBlock,Toggle block,Toggle block,طيّ/توسيع وحدة المحتوى,طيّ وحدة المحتوى أو توسيعها,tie,0,0,
+folder.folderTypeDescription,Select which type of collection documents should be allowed in this folder.,حدد نوع المستندات التي يجب السماح بها في هذا المجلد من المجموعات.,حدّد أنواع مستندات المجموعات المسموح بها في هذا المجلد.,حدد أنواع مستندات المجموعات التي يُسمح بها في هذا المجلد.,tie,0,0,
+folder.itemsMovedToFolder,{{title}} moved to {{folderName}},{{title}} تم نقله إلى {{folderName}},تم نقل {{title}} إلى {{folderName}},{{title}} تم نقله إلى {{folderName}},tie,0,0,
+folder.itemsMovedToRoot,{{title}} moved to the root folder,{{title}} تم نقله إلى المجلد الجذر,تم نقل {{title}} إلى المجلد الجذر,{{title}} تم نقله إلى المجلد الجذر,tie,0,0,
+general.aboutToTrash,You are about to move the {{label}} <1>{{title}}</1> to the trash. Are you sure?,أنت على وشك نقل {{label}} <1>{{title}}</1> إلى القمامة. هل أنت متأكد؟,أنت على وشك نقل {{label}} <1>{{title}}</1> إلى سلة المهملات. هل أنت متأكد؟,أنت على وشك نقل {{label}} <1>{{title}}</1> إلى سلة المهملات. هل أنت متأكد؟,same text,,,
+general.aboutToTrashCount,You are about to move {{count}} {{label}} to the trash,أنت على وشك نقل {{count}} {{label}} إلى المهملات,أنت على وشك نقل {{count}} {{label}} إلى سلة المهملات,أنت على وشك نقل {{count}} {{label}} إلى سلة المهملات,same text,,,
+general.addBelow,Add Below,أضف في الاسفل,أضف في الأسفل,أضف في الأسفل,same text,,,
+general.addFilter,Add Filter,أضف فلتر,أضف عامل تصفية,أضف عامل تصفية,same text,,,
+general.adminTheme,Admin Theme,شكل واجهة المستخدم,مظهر لوحة التحكّم,شكل واجهة المستخدم,without,0,0,"مظهر لوحة التحكّم matches ""Admin Theme""; [with] says interface shape"
+general.allLocales,All locales,جميع المواقع,جميع اللّغات,جميع اللغات,tie,0,0,
+general.anotherUserTakenOver,Another user has taken over editing this document.,قام مستخدم آخر بالاستيلاء على تحرير هذا المستند.,تولّى مستخدم آخر تحرير هذا المستند.,تولّى مستخدم آخر تعديل هذا المستند.,tie,0,0,
+general.applyChanges,Apply Changes,طبق التغييرات,تطبيق التغييرات,طبق التغييرات,tie,0,0,
+general.changesNotSaved,"Your changes have not been saved. If you leave now, you will lose your changes.",لم يتمّ حفظ التّغييرات. إن غادرت الآن ، ستفقد تغييراتك.,لم يتمّ حفظ التّغييرات. إن غادرت الآن ، ستفقد تغييراتك.,لم يتمّ حفظ التّغييرات. إن غادرت الآن، ستفقد تغييراتك.,with,0,0,[with] removes the stray space before the comma
+general.clear,Clear,واضح,مسح,مسح,same text,,,
+general.columnToSort,Column to Sort,التّرتيب حسب العامود,عمود التّرتيب,التّرتيب حسب العمود,tie,0,0,
+general.confirmDuplication,Confirm duplication,تأكيد التّكرار,تأكيد التّكرار,تأكيد الاستنساخ,with,0,0,التكرار means repetition; الاستنساخ is duplicating
+general.copying,Copying,نسخ,جارٍ النسخ,جارٍ النسخ,same text,,,
+general.copyWarning,You are about to overwrite {{to}} with {{from}} for {{label}} {{title}}. Are you sure?,أنت على وشك الكتابة فوق {{to}} بـ {{from}} لـ {{label}} {{title}}. هل أنت متأكد؟,أنت على وشك استبدال محتوى {{to}} بمحتوى {{from}} في {{label}} {{title}}. هل أنت متأكد؟,أنت على وشك الكتابة فوق {{to}} بـ {{from}} لـ {{label}} {{title}}. هل أنت متأكد؟,without,0,0,[without] is clear; [with]'s chained بـ and لـ is hard to follow
+general.createNew,Create New,أنشاء جديد,إنشاء جديد,إنشاء جديد,same text,,,
+general.creating,Creating,يتمّ الإنشاء,جارٍ الإنشاء,يتمّ الإنشاء,tie,0,0,
+general.creatingNewLabel,Creating new {{label}},جاري إنشاء {{label}} جديد,جارٍ إنشاء {{label}} جديد,جاري إنشاء {{label}} جديد,without,0,1,[with] keeps جاري; correct form is جارٍ
+general.currentlyEditing,"is currently editing this document. If you take over, they will be blocked from continuing to edit, and may also lose unsaved changes.",يقوم حاليًا بتحرير هذا المستند. إذا توليت، سيتم منعه من الاستمرار في التحرير وقد يفقد التغييرات غير المحفوظة.,يقوم حاليًا بتحرير هذا المستند. إذا توليت التحرير، فسيُمنع من الاستمرار فيه، وقد يفقد التغييرات غير المحفوظة.,يقوم حاليًا بتعديل هذا المستند. إذا تولّيت التعديل، فسيتم منعه من الاستمرار فيه، وقد يفقد التغييرات غير المحفوظة.,tie,0,0,
+general.dark,Dark,غامق,داكن,غامق,tie,0,0,
+general.deletePermanently,Skip trash and delete permanently,تجاوز السلة واحذف بشكل دائم,تجاوز السلة واحذف بشكل دائم,تجاوز سلة المهملات واحذف بشكل دائم,tie,0,0,
+general.depth,Depth,عمق,العمق,عمق,tie,0,0,
+general.document,Document,وثيقة,مستند,مستند,same text,,,
+general.documentIsTrashed,This {{label}} is trashed and is read-only.,تم تحويل {{label}} هذا إلى المهملات وهو للقراءة فقط.,هذا العنصر ({{label}}) في سلة المهملات وهو للقراءة فقط.,{{label}} هذا في سلة المهملات، وهو للقراءة فقط.,without,0,0,[without]'s هذا العنصر agrees whatever the label's gender or definiteness
+general.documents,Documents,وثائق,مستندات,مستندات,same text,,,
+general.editAll,Edit all,تحرير الكل,تحرير الكل,تعديل الكل,tie,0,0,
+general.editedSince,Edited since,تم التحرير منذ,تم التحرير منذ,تم التعديل منذ,tie,0,0,
+general.editing,Editing,جاري التعديل,جارٍ التعديل,جاري التعديل,without,0,1,[with] keeps جاري; correct form is جارٍ
+general.editingTakenOver,Editing taken over,تم الاستيلاء على التحرير,انتقل التحرير إلى مستخدم آخر,تم تولّي التعديل,without,0,0,[without] says who has it now; [with] is vague
+general.emptyTrash,Empty trash,أفرغ القمامة,إفراغ سلة المهملات,أفرغ سلة المهملات,tie,0,0,
+general.emptyTrashLabel,Empty {{label}} trash,أفرغ سلة المحذوفات {{label}},إفراغ سلة مهملات {{label}},أفرغ سلة مهملات {{label}},tie,0,0,
+general.false,False,كاذب,خطأ,خطأ,same text,,,
+general.globals,Globals,عامة,الإعدادات العامّة,الإعدادات العامة,tie,0,0,
+general.isEditing,is editing,يحرر,يقوم بالتحرير,يقوم بالتعديل,tie,0,0,
+general.menu,Menu,قائمة,القائمة,قائمة,tie,0,0,
+general.move,Move,تحرك,نقل,نقل,same text,,,
+general.moveDown,Move Down,التّحريك إلى الأسفل,التّحريك إلى الأسفل,النقل إلى الأسفل,tie,0,0,
+general.moveUp,Move Up,التّحريك إلى الأعلى,التّحريك إلى الأعلى,النقل إلى الأعلى,tie,0,0,
+general.moving,Moving,التحرك,جارٍ النقل,جارٍ النقل,same text,,,
+general.movingCount,Moving {{count}} {{label}},نقل {{count}} {{label}},جارٍ نقل {{count}} {{label}},نقل {{count}} {{label}},without,0,0,[without] shows the move is in progress; [with] reads as a label
+general.newLabel,New {{label}},جديد {{label}},{{label}} جديد,{{label}} جديد,same text,,,
+general.noLabel,<No {{label}}>,<لا {{label}}>,<بدون {{label}}>,<بدون {{label}}>,same text,,,
+general.noResults,No {{label}} found. Either no {{label}} exist yet or none match the filters you've specified above.,لا يوجد {{label}}. إما أن لا {{label}} موجودة حتى الآن أو لا تتطابق مع عوامل التصفية التي حددتها أعلاه.,لم يتم العثور على {{label}}. إما أنه لا توجد {{label}} بعد، أو لا يطابق أيٌّ منها عوامل التصفية التي حددتها أعلاه.,لم يتم العثور على {{label}}. إما أنه لا يوجد {{label}} بعد، أو لا يوجد ما يطابق عوامل التصفية التي حددتها أعلاه.,tie,0,0,
+general.noResultsDescription,Either none exist or none match the filters you've specified above.,إما أن لا يوجد شيء أو أنه لا يوجد شيء يطابق الفلاتر التي حددتها أعلاه.,إما أنه لا توجد أي عناصر، أو لا يطابق أيٌّ منها عوامل التصفية التي حددتها أعلاه.,إما أنه لا يوجد شيء، أو لا يوجد ما يطابق عوامل التصفية التي حددتها أعلاه.,tie,0,0,
+general.noTrashResults,No {{label}} in trash.,لا {{label}} في المهملات.,لا توجد {{label}} في سلة المهملات.,لا يوجد {{label}} في سلة المهملات.,tie,0,0,
+general.noUpcomingEventsScheduled,No upcoming events scheduled.,لا يوجد أحداث مقبلة مجدولة.,لا توجد أحداث قادمة مجدولة.,لا توجد أحداث مقبلة مجدولة.,tie,0,0,
+general.noValue,No value,لا يوجد قيمة,لا توجد قيمة,لا توجد قيمة,same text,,,
+general.payloadSettings,Payload Settings,الإعدادات,إعدادات Payload,إعدادات Payload,same text,,,
+general.previous,Previous,سابق,سابق,السابق,with,0,0,"السابق is the standard navigation label; سابق reads as ""former"""
+general.reindexingAll,Reindexing all {{collections}}.,جاري إعادة فهرسة جميع {{collections}}.,جارٍ إعادة فهرسة جميع {{collections}}.,جاري إعادة فهرسة جميع {{collections}}.,without,0,1,[with] keeps جاري; correct form is جارٍ
+general.reloadDocument,Reload document,أعد تحميل الوثيقة,أعد تحميل المستند,أعد تحميل المستند,same text,,,
+general.resettingPreferences,Resetting Preferences.,إعادة تعيين التفضيلات.,إعادة تعيين التفضيلات.,جارٍ إعادة تعيين التفضيلات.,with,0,0,[with] shows the reset is in progress; [without] reads as a label
+general.restoreAsPublished,Restore as published version,استعادة كإصدار منشور,استعادة كنسخة منشورة,استعادة كنسخة منشورة,same text,,,
+general.restoring,Restoring...,"احترم معنى النص الأصلي في سياق Payload. هنا قائمة بالمصطلحات الشائعة في Payload التي تحمل معانٍ محددة جدًا:
+    - Collection: المجموعة هي مجموعة من الوثائق التي تتشارك في الهيكل والغرض المشترك. تُستخدم المجموعات لتنظيم وإدارة المحتوى في Payload.",جارٍ الاستعادة...,تتمّ الاستعادة...,tie,0,0,
+general.row,Row,سطر,سطر,صف,with,0,0,صف is row; سطر means a line of text
+general.rows,Rows,أسطُر,أسطُر,صفوف,with,0,0,صفوف is rows; أسطر means lines of text
+general.saveChanges,Save Changes,احفظ التغييرات,احفظ التغييرات,حفظ التغييرات,tie,0,0,
+general.saving,Saving...,جاري الحفظ...,جارٍ الحفظ...,جاري الحفظ...,without,0,1,[with] keeps جاري; correct form is جارٍ
+general.schedulePublishFor,Schedule publish for {{title}},جدولة النشر لـ {{العنوان}},جدولة النشر لـ {{title}},جدولة النشر لـ {{title}},same text,,,
+general.submissionSuccessful,Submission Successful.,تمت الإرسال بنجاح.,تم الإرسال بنجاح.,تم الإرسال بنجاح.,same text,,,
+general.submitting,Submitting...,جاري التقديم...,جارٍ الإرسال...,جارٍ الإرسال...,same text,,,
+general.success,Success,النجاح,نجاح,النجاح,tie,0,0,
+general.successfullyCreated,{{label}} successfully created.,{{label}} تم إنشاؤها بنجاح.,تم إنشاء {{label}} بنجاح.,تم إنشاء {{label}} بنجاح.,same text,,,
+general.successfullyDuplicated,{{label}} successfully duplicated.,{{label}} تم استنساخها بنجاح.,تم استنساخ {{label}} بنجاح.,تم استنساخ {{label}} بنجاح.,same text,,,
+general.successfullyReindexed,Successfully reindexed {{count}} of {{total}} documents from {{collections}} and skipped {{skips}} drafts.,تمت إعادة فهرسة {{count}} من أصل {{total}} مستند من {{collections}} وتخطي {{skips}} مسودة.,تمت إعادة فهرسة {{count}} من أصل {{total}} مستند من {{collections}} وتخطي {{skips}} مسودة.,تمت إعادة فهرسة المستندات من {{collections}} بنجاح: {{count}} من أصل {{total}}. عدد المسودات التي تم تخطيها: {{skips}}.,with,0,0,"[with] restores ""successfully"" and avoids wrong number agreement"
+general.takeOver,Take over,تولي,تولّي التحرير,تولّي التعديل,tie,0,0,
+general.titleRestored,"{{label}} ""{{title}}"" successfully restored.","تمت استعادة ""{{title}}"" ""{{label}}"" بنجاح.","تمت استعادة {{label}} ""{{title}}"" بنجاح.","تمت استعادة {{label}} ""{{title}}"" بنجاح.",same text,,,
+general.titleTrashed,"{{label}} ""{{title}}"" moved to trash.","""{{label}}"" ""{{title}}"" تم نقلها إلى سلة المهملات.","تم نقل {{label}} ""{{title}}"" إلى سلة المهملات.","تم نقل {{label}} ""{{title}}"" إلى سلة المهملات.",same text,,,
+general.trashedCountSuccessfully,{{count}} {{label}} moved to trash.,{{count}} {{label}} تم نقلها إلى سلة المهملات.,تم نقل {{count}} {{label}} إلى سلة المهملات.,تم نقل {{count}} {{label}} إلى سلة المهملات.,same text,,,
+general.unlock,Unlock,افتح,فتح القفل,فتح القفل,same text,,,
+general.updating,Updating,جار التحديث,جارٍ التحديث,جارٍ التحديث,same text,,,
+general.uploading,Uploading,جار الرفع,جارٍ الرفع,جارٍ الرفع,same text,,,
+general.uploadingBulk,Uploading {{current}} of {{total}},جاري التحميل {{current}} من {{total}},جارٍ رفع {{current}} من {{total}},جارٍ رفع {{current}} من {{total}},same text,,,
+general.users,Users,المستخدمين,المستخدمون,المستخدمون,same text,,,
+localization.cannotCopySameLocale,Cannot copy to the same locale,لا يمكن النسخ إلى نفس الموقع,لا يمكن النسخ إلى اللغة نفسها,لا يمكن النسخ إلى اللغة نفسها,same text,,,
+localization.copyToLocale,Copy to locale,نسخ إلى الموقع المحلي,نسخ إلى لغة,نسخ إلى لغة,same text,,,
+localization.localeToPublish,Locale to publish,الموقع للنشر,اللغة المراد نشرها,اللغة المراد النشر بها,tie,0,0,
+localization.selectedLocales,Selected Locales,المواقع المختارة,اللغات المحددة,اللغات المحددة,same text,,,
+localization.selectLocaleToCopy,Select locale to copy,حدد الموقع المحلي للنسخ,حدّد اللغة المراد النسخ إليها,حدد اللغة المراد نسخها,tie,0,0,
+localization.selectLocaleToDuplicate,Select locales to duplicate,اختر المواقع للتكرار,حدّد اللغات المراد استنساخها,اختر اللغات المراد استنساخها,tie,0,0,
+operators.isLike,is like,هو مثل,يشبه,هو مثل,without,0,0,يشبه reads naturally after a field name; هو مثل is clumsy
+operators.isNotLike,is not like,ليس مثل,لا يشبه,ليس مثل,tie,0,0,
+operators.within,within,في غضون,ضمن,ضمن,same text,,,
+upload.bulkUpload,Bulk Upload,تحميل بالجملة,رفع مجمّع,رفع بالجملة,tie,0,0,
+upload.crop,Crop,محصول,قص,قص,same text,,,
+upload.cropToolDescription,"Drag the corners of the selected area, draw a new area or adjust the values below.",اسحب الزوايا المحددة للمنطقة، رسم منطقة جديدة أو قم بضبط القيم أدناه.,اسحب زوايا المنطقة المحددة، أو ارسم منطقة جديدة، أو اضبط القيم أدناه.,اسحب زوايا المنطقة المحددة، أو ارسم منطقة جديدة، أو اضبط القيم أدناه.,same text,,,
+upload.download,Download,تحميل,تنزيل,تحميل,without,0,0,تنزيل is unambiguous; تحميل also means upload in this app
+upload.filesToUpload,Files to Upload,ملفات للتحميل,ملفات للرفع,ملفات للرفع,same text,,,
+upload.fileToUpload,File to Upload,ملف للتحميل,ملف للرفع,ملف للرفع,same text,,,
+upload.focalPointDescription,Drag the focal point directly on the preview or adjust the values below.,اسحب النقطة المركزية مباشرة على المعاينة أو قم بضبط القيم أدناه.,اسحب نقطة التركيز مباشرة على المعاينة أو اضبط القيم أدناه.,اسحب نقطة التركيز مباشرة على المعاينة أو قم بضبط القيم أدناه.,tie,0,0,
+upload.height,Height,الطّول,الارتفاع,الارتفاع,same text,,,
+upload.selectFile,Select a file,اختر ملفّ,اختر ملفًّا,اختر ملفًا,tie,0,0,
+upload.setFocalPoint,Set focal point,حدد النقطة البؤرية,حدد نقطة التركيز,حدد نقطة التركيز,same text,,,
+upload.sizes,Sizes,الاحجام,الأحجام,الأحجام,same text,,,
+validation.greaterThanMax,{{value}} is greater than the max allowed {{label}} of {{max}}.,{{value}} أكبر من الحد الأقصى المسموح به {{label}} الذي يبلغ {{max}}.,{{value}} أكبر من الحد الأقصى المسموح به {{label}} الذي يبلغ {{max}}.,{{value}} أكبر من الحد الأقصى المسموح به لـ {{label}}، وهو {{max}}.,with,1,0,"[without] lacks لـ before the label, so the sentence breaks"
+validation.invalidBlock,"The block ""{{block}}"" is not allowed.","الكتلة ""{{block}}"" غير مسموح بها.","وحدة المحتوى ""{{block}}"" غير مسموح بها.","وحدة المحتوى ""{{block}}"" غير مسموح بها.",same text,,,
+validation.invalidBlocks,This field contains blocks that are no longer allowed: {{blocks}}.,هذا الحقل يحتوي على كتل لم تعد مسموحًا بها: {{blocks}}.,يحتوي هذا الحقل على وحدات محتوى لم تعد مسموحًا بها: {{blocks}}.,يحتوي هذا الحقل على وحدات محتوى لم يعد مسموحًا بها: {{blocks}}.,tie,0,0,
+validation.invalidSelections,This field has the following invalid selections:,هذا الحقل لديه الاختيارات الغير صالحة التالية:,يحتوي هذا الحقل على الاختيارات غير الصالحة التالية:,هذا الحقل لديه الاختيارات غير الصالحة التالية:,tie,0,0,
+validation.latitudeOutOfBounds,Latitude must be between -90 and 90.,يجب أن تكون العرض بين -90 و 90.,يجب أن يكون خط العرض بين -90 و 90.,يجب أن يكون خط العرض بين -90 و 90.,same text,,,
+validation.lessThanMin,{{value}} is less than the min allowed {{label}} of {{min}}.,{{value}} أقل من الحد الأدنى المسموح به {{label}} الذي يبلغ {{min}}.,{{value}} أقل من الحد الأدنى المسموح به {{label}} الذي يبلغ {{min}}.,{{value}} أقل من الحد الأدنى المسموح به لـ {{label}}، وهو {{min}}.,with,1,0,"[without] lacks لـ before the label, so the sentence breaks"
+validation.limitReached,"Limit reached, only {{max}} items can be added.",تم الوصول إلى الحد الأقصى، يمكن إضافة {{max}} عناصر فقط.,تم الوصول إلى الحد الأقصى، يمكن إضافة {{max}} عناصر فقط.,تم الوصول إلى الحد الأقصى، ولا يمكن أن يتجاوز عدد العناصر {{max}}.,with,0,0,[with] works for any number; [without]'s عناصر fails above ten
+validation.longerThanMin,This value must be longer than the minimum length of {{minLength}} characters.,يجب أن يكون هذا القيمة أطول من الحد الأدنى للطول الذي هو {{minLength}} أحرف.,يجب أن تكون هذه القيمة أطول من الحد الأدنى للطول وهو {{minLength}} أحرف.,يجب أن تكون هذه القيمة أطول من الحد الأدنى لعدد الأحرف: {{minLength}}.,with,0,0,[with] works for any number; [without]'s أحرف fails above ten
+validation.longitudeOutOfBounds,Longitude must be between -180 and 180.,يجب أن تكون الخطوط الطولية بين -180 و 180.,يجب أن يكون خط الطول بين -180 و 180.,يجب أن يكون خط الطول بين -180 و 180.,same text,,,
+validation.shorterThanMax,This value must be shorter than the max length of {{maxLength}} characters.,يجب أن تكون هذه القيمة أقصر من الحد الأقصى للطول الذي هو {{maxLength}} أحرف.,يجب أن تكون هذه القيمة أقصر من الحد الأقصى للطول الذي هو {{maxLength}} أحرف.,يجب أن تكون هذه القيمة أقصر من الحد الأقصى لعدد الأحرف: {{maxLength}}.,with,0,0,[with] works for any number; [without]'s أحرف fails above ten
+validation.timezoneRequired,A timezone is required.,مطلوب منطقة زمنية.,مطلوب منطقة زمنية.,المنطقة الزمنية مطلوبة.,with,1,0,[without] has gender mismatch: مطلوب with منطقة
+validation.username,"Please enter a valid username. Can contain letters, numbers, hyphens, periods and underscores.",يرجى إدخال اسم مستخدم صالح. يمكن أن يحتوي على أحرف، أرقام، شرطات، فواصل وشرطات سفلية.,يرجى إدخال اسم مستخدم صالح. يمكن أن يحتوي على أحرف وأرقام وشرطات ونقاط وشرطات سفلية.,يرجى إدخال اسم مستخدم صالح. يمكن أن يحتوي على أحرف، وأرقام، وشرطات، ونقاط، وشرطات سفلية.,tie,0,0,
+validation.validUploadID,This field is not a valid upload ID.,هذا الحقل ليس معرّف تحميل صالح.,هذا الحقل ليس معرّف ملف مرفوع صالحًا.,هذا الحقل ليس معرّف رفع صالحًا.,tie,0,0,
+version.aboutToRestore,You are about to restore this {{label}} document to the state that it was in on {{versionDate}}.,أنت على وشك استرجاع هذا المستند {{label}} إلى الحالة التّي كان عليها في {{versionDate}}.,أنت على وشك استعادة هذا المستند ({{label}}) إلى الحالة التي كان عليها في {{versionDate}}.,أنت على وشك استعادة مستند {{label}} هذا إلى الحالة التي كان عليها في {{versionDate}}.,tie,0,0,
+version.aboutToRestoreGlobal,You are about to restore the global {{label}} to the state that it was in on {{versionDate}}.,أنت على وشك استرجاع الاعداد العامّ {{label}} إلى الحالة التي كان عليها في {{versionDate}}.,أنت على وشك استعادة الإعداد العامّ {{label}} إلى الحالة التي كان عليها في {{versionDate}}.,أنت على وشك استعادة الإعداد العامّ {{label}} إلى الحالة التي كان عليها في {{versionDate}}.,same text,,,
+version.aboutToRevertToPublished,You are about to revert this document's changes to its published state. Are you sure?,أنت على وشك إعادة هذا المستند إلى حالته المنشورة. هل أنت متأكّد؟,أنت على وشك التراجع عن تغييرات هذا المستند والعودة إلى حالته المنشورة. هل أنت متأكّد؟,أنت على وشك إعادة هذا المستند إلى حالته المنشورة. هل أنت متأكّد؟,tie,0,0,
+version.aboutToUnpublishIn,You are about to unpublish this document in {{locale}}. Are you sure?,أنت على وشك إلغاء نشر هذا الوثيقة في {{locale}}. هل أنت متأكد؟,أنت على وشك إلغاء نشر هذا المستند في {{locale}}. هل أنت متأكد؟,أنت على وشك إلغاء نشر هذا المستند في {{locale}}. هل أنت متأكد؟,same text,,,
+version.changedFieldsCount_one,{{count}} changed field,{{count}} قام بتغيير الحقل,تم تغيير {{count}} حقل,الحقول التي تم تغييرها: {{count}},tie,0,0,
+version.changedFieldsCount_other,{{count}} changed fields,{{count}} حقول تم تغييرها,عدد الحقول المتغيّرة: {{count}},الحقول التي تم تغييرها: {{count}},tie,0,0,
+version.compareVersions,Compare Versions,قارن الإصدارات,مقارنة النّسخ,قارن النُّسَخ,tie,0,0,
+version.confirmRevertToSaved,Confirm revert to saved,تأكيد الرّجوع للنسخة المنشورة,تأكيد الرّجوع إلى النسخة المحفوظة,تأكيد الرّجوع للنسخة المحفوظة,tie,0,0,
+version.confirmVersionRestoration,Confirm Version Restoration,تأكيد إستعادة النّسخة,تأكيد استعادة النّسخة,تأكيد استعادة النّسخة,same text,,,
+version.currentDocumentStatus,Current {{docStatus}} document,المستند {{docStatus}} الحالي,المستند {{docStatus}} الحالي,المستند الحالي ({{docStatus}}),with,1,0,[without] puts the status inside the phrase and breaks the grammar
+version.currentlyPublished,Currently Published,نشر حاليا,منشورة حاليًا,منشور حاليًا,tie,0,0,
+version.currentlyViewing,Currently viewing,تمت المشاهدة حاليا,المعروضة حاليًا,قيد العرض حاليًا,tie,0,0,
+version.modifiedOnly,Modified only,تم التعديل فقط,المعدّلة فقط,المعدَّلة فقط,tie,0,0,
+version.moreVersions,More versions...,المزيد من الإصدارات...,المزيد من النّسخ...,المزيد من النُّسَخ...,tie,0,0,
+version.noFurtherVersionsFound,No further versions found,لم يتمّ العثور على نسخات أخرى,لم يتمّ العثور على نسخات أخرى,لم يتمّ العثور على نسخ أخرى,with,1,0,[without] uses نسخات; the plural is نسخ
+version.previouslyDraft,Previously a Draft,سابقا مسودة,مسودّة سابقًا,كان مسودة سابقًا,tie,0,0,
+version.previouslyPublished,Previously Published,نشر سابقا,منشورة سابقًا,منشور سابقًا,tie,0,0,
+version.publishAllLocales,Publish all locales,نشر جميع المواقع,نشر جميع اللّغات,نشر جميع اللغات,tie,0,0,
+version.published,Published,تمّ النّشر,تمّ النّشر,منشور,tie,0,0,
+version.publishing,Publishing,نشر,جارٍ النّشر,جارٍ النشر,tie,0,0,
+version.restoredSuccessfully,Restored Successfully.,تمّت الاستعادة بنحاح.,تمّت الاستعادة بنجاح.,تمّت الاستعادة بنجاح.,same text,,,
+version.restoring,Restoring...,تتمّ الاستعادة...,جارٍ الاستعادة...,تتمّ الاستعادة...,tie,0,0,
+version.reverting,Reverting...,يتمّ الاسترجاع...,جارٍ التراجع...,جارٍ الرجوع...,tie,0,0,
+version.scheduledSuccessfully,Scheduled successfully.,تم الجدولة بنجاح.,تمت الجدولة بنجاح.,تمت الجدولة بنجاح.,same text,,,
+version.schedulePublish,Schedule Publish,جدول النشر,جدولة النشر,جدولة النشر,same text,,,
+version.showingVersionsFor,Showing versions for:,يتمّ عرض النًّسخ ل:,يتمّ عرض النّسخ لـ:,يتمّ عرض النُّسَخ لـ:,tie,0,0,
+version.showLocales,Show locales:,اظهر اللّغات:,إظهار اللّغات:,إظهار اللّغات:,same text,,,
+version.specificVersion,Specific Version,الإصدار المحدد,نسخة محددة,النسخة المحددة,without,0,0,"[without] is ""a specific version""; [with] reads as ""the selected version"""
+version.unpublish,Unpublish,الغاء النّشر,إلغاء النّشر,إلغاء النّشر,same text,,,
+version.unpublishedSuccessfully,Unpublished successfully.,تم الإلغاء بنجاح.,تم إلغاء النشر بنجاح.,تم إلغاء النشر بنجاح.,same text,,,
+version.unpublishing,Unpublishing...,يتمّ الغاء النّشر...,جارٍ إلغاء النّشر...,يتمّ إلغاء النّشر...,tie,0,0,
+version.versionCount_many,{{count}} versions found,تمّ العثور على {{count}} نُسخ,تمّ العثور على {{count}} نسخة,تمّ العثور على {{count}} نسخة,same text,,,
+version.versionCount_none,No versions found,لم يتمّ العثور على أيّ من النّسخ,لم يتمّ العثور على أي نسخ,لم يتمّ العثور على أيّ من النّسخ,tie,0,0,
+version.versionCount_one,{{count}} version found,تمّ العثور على {{count}} من النّسخ,تمّ العثور على {{count}} نسخة,عدد النسخ التي تم العثور عليها: {{count}},tie,0,0,
+version.versionCount_other,{{count}} versions found,تمّ العثور على {{count}} نُسخ,عدد النّسخ التي تم العثور عليها: {{count}},عدد النسخ التي تم العثور عليها: {{count}},tie,0,0,
+version.viewingVersion,Viewing version for the {{entityLabel}} {{documentTitle}},يتمّ استعراض نسخة ل {{entityLabel}} {{documentTitle}},يتمّ استعراض نسخة لـ {{entityLabel}} {{documentTitle}},يتمّ استعراض نسخة لـ {{entityLabel}} {{documentTitle}},same text,,,
+version.viewingVersionGlobal,Viewing version for the global {{entityLabel}},يتمّ استعراض نسخة للاعداد العامّ {{entityLabel}},يتمّ استعراض نسخة للإعداد العامّ {{entityLabel}},يتمّ استعراض نسخة للإعداد العامّ {{entityLabel}},same text,,,
+version.viewingVersions,Viewing versions for the {{entityLabel}} {{documentTitle}},يتمّ استعراض النُّسَخ ل {{entityLabel}} {{documentTitle}},يتمّ استعراض النُّسَخ لـ {{entityLabel}} {{documentTitle}},يتمّ استعراض النُّسَخ لـ {{entityLabel}} {{documentTitle}},same text,,,
+version.viewingVersionsGlobal,Viewing versions for the global {{entityLabel}},يتمّ استعراض النُّسَخ للاعداد العامّ {{entityLabel}},يتمّ استعراض النُّسَخ للإعداد العامّ {{entityLabel}},يتمّ استعراض النُّسَخ للإعداد العامّ {{entityLabel}},same text,,,

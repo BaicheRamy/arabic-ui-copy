@@ -2,6 +2,19 @@
 
 Versions follow semantic versioning: a major version changes a house rule, a minor version adds rules or coverage, a patch fixes wording or the checker.
 
+## 2.0.0 (2026-12-26)
+
+The main job is now reviewing the Arabic an app already has, next to its English.
+
+- **Review**: a six-step method in SKILL.md. The agent settles one term list for the project (`arabic-terms.md`), reads every pair of strings, fixes, re-reads its own fixes and reports. references/review.md shows each kind of mistake, and what looks like one but isn't.
+- **New script, `scripts/compare.py`**, reads the English and Arabic files together. `check` finds missing and untranslated strings, Arabic with no English, changed placeholders, lost numbers, plural forms Arabic lacks, duplicate keys and the same English written two ways. `terms` shows how each repeated word is translated, with counts. `pairs` prints every string with its English. It reads JSON, .arb, Android strings.xml and iOS .strings.
+- **The house style is a choice, not the default.** It moved from SKILL.md to references/house-style.md and is for products with no Arabic of their own yet. In any other project, the project's terms win.
+- **Changed: `check_copy.py` flags only what is wrong in any style.** Add `--style house` (or `gulf`, `egypt`, `maghreb`) for the 1.x behaviour. `--terms arabic-terms.md` checks a project's own list. `--profile` still works; `--universal` is now the default.
+- SKILL.md is less than half its old size. Plural rules moved to references/plurals.md, with the keys each library needs.
+- The Egypt and Maghreb profiles no longer carry empty term tables.
+- New checker rules: a hamza on the connecting alif in any noun of these patterns (أختيار, إشتراك, إستلام), and جاري الحفظ for جارٍ الحفظ, now in any style.
+- Evidence: three public apps reviewed with and without the skill, with every string, both results and a blind comparison.
+
 ## 1.3.0 (2026-11-05)
 
 - A project's own glossary or style sheet wins over this one. The agent keeps its terms and says where they differ; the checker skips them with `--keep "كلمة المرور,تنزيل"`.

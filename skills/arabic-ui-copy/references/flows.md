@@ -1,6 +1,6 @@
 # Flows: undo toasts, onboarding, paywalls and subscriptions, screen-reader labels
 
-Read this when you write any of these. Everything in SKILL.md still applies; for payment states and permission prompts, see sensitive-states.md.
+Read this when you write any of these. The examples are in the house style: in a project with its own terms, use its words. For payment states and permission prompts, see sensitive-states.md.
 
 ## Undo toast
 
@@ -16,7 +16,7 @@ Read this when you write any of these. Everything in SKILL.md still applies; for
 
 ## Onboarding
 
-- One idea per screen: a short title that names the benefit and one sentence of body. Light dialect is allowed here (SKILL.md), but the buttons stay standard.
+- One idea per screen: a short title that names the benefit and one sentence of body. Light dialect is allowed here in the house style, but the buttons stay standard.
 
   | Part | Example |
   | --- | --- |

@@ -10,5 +10,9 @@ jobs:
           python-version: "3.12"
       - name: Checker tests (cases, profiles, every correct example)
         run: SKILL_DIR=skills/arabic-ui-copy python3 tests/arabic-ui-copy/run_tests.py
+      - name: Compare tests (English and Arabic files read together)
+        run: SKILL_DIR=skills/arabic-ui-copy python3 tests/arabic-ui-copy/test_compare.py
       - name: Eval scores still reproduce from the saved outputs
         run: cd evidence/arabic-ui-copy/evals && python3 score.py
+      - name: Public-app totals still add up from the files
+        run: python3 evidence/arabic-ui-copy/public-apps/score.py

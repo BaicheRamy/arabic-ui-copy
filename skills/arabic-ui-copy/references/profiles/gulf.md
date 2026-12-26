@@ -1,6 +1,6 @@
 # Saudi and Gulf profile
 
-For products whose users are in Saudi Arabia and the Gulf. Run the checker with `--profile gulf`. Each row replaces the glossary row with the same concept; everything else in the skill stays the same.
+For products whose users are in Saudi Arabia and the Gulf. Run the checker with `--style gulf`. Each row replaces the glossary row with the same concept; everything else in the house style stays the same.
 
 | Concept | Use | Avoid | Note |
 | --- | --- | --- | --- |
